@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Luis Montañez Escobar">
+<title>Calendario de pagos Vento</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+<p class="eyebrow">Vento Credit · México · 26 semanas</p>
+<h1>Calendario de pagos Vento</h1>
+<p>Compara el primer mes de cada modelo de 250 cc en adelante y calcula el desembolso hasta cualquier fecha.</p>
+<a href="#comparador">Ver todas las motos ↓</a>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="simulacion">
+<h2 id="simulacion">Simula tu calendario</h2>
+<div class="inputs">
+<label class="model">Modelo <select id="modelo" disabled></select></label>
+<label>Fecha de inicio <input type="date" id="inicio"></label>
+<label>Segundo abono <input type="date" id="segundo" aria-describedby="regla"></label>
+<label>Pagado hasta <input type="date" id="corte"></label>
+</div>
+<p id="regla" class="note">El día de inicio se suma el enganche y el pago 1. El simulador propone el primer sábado que caiga al menos siete días después. Ajusta la fecha si Vento te indica otro sábado.</p>
+<p role="status" id="estado" class="note">Cargando cotizaciones…</p>
+<dl class="metrics" aria-live="polite">
+<div><dt>Salida inicial</dt><dd id="inicial">—</dd><small id="detalle-inicial"></small></div>
+<div><dt>Primer mes</dt><dd id="mes">—</dd><small id="detalle-mes"></small></div>
+<div><dt>Hasta la fecha elegida</dt><dd id="pagado">—</dd><small id="detalle-corte"></small></div>
+<div><dt>Total de 26 pagos + enganche</dt><dd id="total">—</dd><small id="detalle-total"></small></div>
+</dl>
+<p class="note">La cuota semanal proviene del cotizador. El enganche simulado es de 10% del precio, consistente con la cuota publicada. El enganche efectivo y los cargos adicionales se confirman con Vento Credit. El primer abono se cuenta dentro de los 26.</p>
+</section>
+<section id="comparador" aria-labelledby="titulo-comparador">
+<h2 id="titulo-comparador">Compara todos los modelos</h2>
+<div class="filters">
+<label>Buscar modelo <input id="buscar" type="search" placeholder="Ej. Thriller"></label>
+<label>Vehículo <select id="tipo"><option value="">Todos</option><option>Motocicleta</option><option>Cuatrimoto</option></select></label>
+<label>Ordenar por <select id="orden"><option value="mes">Primer mes</option><option value="corte">Pagado hasta la fecha</option><option value="inicial">Salida inicial</option><option value="total">Total</option></select></label>
+</div>
+<p class="note" id="conteo"></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Comparación de modelos">
+<table><thead><tr><th scope="col">Modelo</th><th scope="col">Precio base</th><th scope="col">Enganche estimado</th><th scope="col">Semanal</th><th scope="col">Inicio</th><th scope="col">Primer mes</th><th scope="col">Hasta la fecha</th><th scope="col">Total</th></tr></thead><tbody id="catalogo"></tbody></table>
+</div>
+</section>
+<section aria-labelledby="titulo-calendario">
+<h2 id="titulo-calendario">Calendario de abonos</h2>
+<p id="nombre-calendario" class="note"></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Calendario de abonos">
+<table><thead><tr><th scope="col">Fecha</th><th scope="col">Concepto</th><th scope="col">Pago</th><th scope="col">Acumulado</th></tr></thead><tbody id="calendario"></tbody></table>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Luis Montañez Escobar · Montos en MXN · <a id="fuente" href="https://motoscredito.com:7076/OnboardingVNT/#/registerClient/ventoCredit">Cotizador oficial de Vento Credit</a></div></footer>
+</body>
+</html>

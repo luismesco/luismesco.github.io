@@ -1,0 +1,461 @@
+{
+  "date": "2026-12-12",
+  "models": [
+    {
+      "name": "Thriller 250",
+      "year": 2026,
+      "amount": 24999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1047
+    },
+    {
+      "name": "Cougar 250",
+      "year": 2026,
+      "amount": 25499,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1068
+    },
+    {
+      "name": "Onyx 250",
+      "year": 2026,
+      "amount": 25999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1089
+    },
+    {
+      "name": "Thriller 250",
+      "year": 2027,
+      "amount": 26499,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1110
+    },
+    {
+      "name": "Workman 250",
+      "year": 2026,
+      "amount": 26499,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1110
+    },
+    {
+      "name": "Cougar 250",
+      "year": 2027,
+      "amount": 26999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1131
+    },
+    {
+      "name": "VRacer 250",
+      "year": 2027,
+      "amount": 26999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1131
+    },
+    {
+      "name": "Falkon 250",
+      "year": 2026,
+      "amount": 27999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1173
+    },
+    {
+      "name": "Onyx 250",
+      "year": 2027,
+      "amount": 28999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1215
+    },
+    {
+      "name": "Workman 250",
+      "year": 2027,
+      "amount": 28999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1215
+    },
+    {
+      "name": "Rocketman 300",
+      "year": 2026,
+      "amount": 29999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1257
+    },
+    {
+      "name": "Rocketman Platino 300",
+      "year": 2026,
+      "amount": 30499,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1278
+    },
+    {
+      "name": "Falkon 250",
+      "year": 2027,
+      "amount": 30999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1299
+    },
+    {
+      "name": "Tornado 300",
+      "year": 2026,
+      "amount": 30999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1299
+    },
+    {
+      "name": "Tornado 300",
+      "year": 2027,
+      "amount": 31999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1341
+    },
+    {
+      "name": "Crossmax 250",
+      "year": 2026,
+      "amount": 32499,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1362
+    },
+    {
+      "name": "Crossmax 250",
+      "year": 2027,
+      "amount": 32499,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1362
+    },
+    {
+      "name": "Nitrox 250 T3",
+      "year": 2026,
+      "amount": 33999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1424
+    },
+    {
+      "name": "Rocketman 300",
+      "year": 2027,
+      "amount": 33999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1424
+    },
+    {
+      "name": "Rocketman Platino 300",
+      "year": 2027,
+      "amount": 33999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1424
+    },
+    {
+      "name": "Thunderstar 300",
+      "year": 2026,
+      "amount": 34499,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1445
+    },
+    {
+      "name": "Crossmax 250 LED",
+      "year": 2026,
+      "amount": 34999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1466
+    },
+    {
+      "name": "Crossmax 250 LED",
+      "year": 2027,
+      "amount": 34999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1466
+    },
+    {
+      "name": "Screamer 300",
+      "year": 2026,
+      "amount": 34999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1466
+    },
+    {
+      "name": "Nitrox 250 T3",
+      "year": 2027,
+      "amount": 35999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1508
+    },
+    {
+      "name": "Thunderstar 300",
+      "year": 2027,
+      "amount": 36999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1550
+    },
+    {
+      "name": "Crossmax 300 Rally TRX",
+      "year": 2026,
+      "amount": 37999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1592
+    },
+    {
+      "name": "Dakar 250",
+      "year": 2027,
+      "amount": 37999,
+      "cc": 250,
+      "type": "Motocicleta",
+      "weekly": 1592
+    },
+    {
+      "name": "GTS 300",
+      "year": 2026,
+      "amount": 37999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1592
+    },
+    {
+      "name": "Screamer 300",
+      "year": 2027,
+      "amount": 37999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1592
+    },
+    {
+      "name": "Screamer Sportivo 300",
+      "year": 2026,
+      "amount": 37999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1592
+    },
+    {
+      "name": "Storm 300 2.0",
+      "year": 2026,
+      "amount": 37999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1592
+    },
+    {
+      "name": "Crossmax 330 Rally TRX",
+      "year": 2026,
+      "amount": 38499,
+      "cc": 330,
+      "type": "Motocicleta",
+      "weekly": 1613
+    },
+    {
+      "name": "Crossmax 330 Rally TRX",
+      "year": 2027,
+      "amount": 38999,
+      "cc": 330,
+      "type": "Motocicleta",
+      "weekly": 1634
+    },
+    {
+      "name": "Nitrox 300 T3",
+      "year": 2026,
+      "amount": 38999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1634
+    },
+    {
+      "name": "Nitrox 300 T3",
+      "year": 2027,
+      "amount": 38999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1634
+    },
+    {
+      "name": "Dakar 300S",
+      "year": 2026,
+      "amount": 39999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1676
+    },
+    {
+      "name": "Nitrox 330",
+      "year": 2026,
+      "amount": 39999,
+      "cc": 330,
+      "type": "Motocicleta",
+      "weekly": 1676
+    },
+    {
+      "name": "Screamer Sportivo 300",
+      "year": 2027,
+      "amount": 39999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1676
+    },
+    {
+      "name": "Storm 300 2.0",
+      "year": 2027,
+      "amount": 39999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1676
+    },
+    {
+      "name": "Dakar 330",
+      "year": 2026,
+      "amount": 40999,
+      "cc": 330,
+      "type": "Motocicleta",
+      "weekly": 1718
+    },
+    {
+      "name": "Nitrox 330",
+      "year": 2027,
+      "amount": 41999,
+      "cc": 330,
+      "type": "Motocicleta",
+      "weekly": 1759
+    },
+    {
+      "name": "Dakar 330",
+      "year": 2027,
+      "amount": 42999,
+      "cc": 330,
+      "type": "Motocicleta",
+      "weekly": 1801
+    },
+    {
+      "name": "Alpina 300",
+      "year": 2026,
+      "amount": 45999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1927
+    },
+    {
+      "name": "Alpina 300",
+      "year": 2027,
+      "amount": 46499,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 1948
+    },
+    {
+      "name": "Colt 300",
+      "year": 2026,
+      "amount": 48999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 2053
+    },
+    {
+      "name": "Hyper 310 2.0",
+      "year": 2026,
+      "amount": 48999,
+      "cc": 310,
+      "type": "Motocicleta",
+      "weekly": 2053
+    },
+    {
+      "name": "Yuma 250",
+      "year": 2026,
+      "amount": 48999,
+      "cc": 250,
+      "type": "Cuatrimoto",
+      "weekly": 2053
+    },
+    {
+      "name": "Hyper 310 2.0",
+      "year": 2027,
+      "amount": 50999,
+      "cc": 310,
+      "type": "Motocicleta",
+      "weekly": 2136
+    },
+    {
+      "name": "Colt 300",
+      "year": 2027,
+      "amount": 52999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 2220
+    },
+    {
+      "name": "Yuma 250",
+      "year": 2027,
+      "amount": 52999,
+      "cc": 250,
+      "type": "Cuatrimoto",
+      "weekly": 2220
+    },
+    {
+      "name": "Corsel 300",
+      "year": 2026,
+      "amount": 63499,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 2660
+    },
+    {
+      "name": "Corsel 300",
+      "year": 2027,
+      "amount": 64999,
+      "cc": 300,
+      "type": "Motocicleta",
+      "weekly": 2723
+    },
+    {
+      "name": "Nevada 300",
+      "year": 2027,
+      "amount": 74999,
+      "cc": 300,
+      "type": "Cuatrimoto",
+      "weekly": 3142
+    },
+    {
+      "name": "Rex 350",
+      "year": 2026,
+      "amount": 95999,
+      "cc": 350,
+      "type": "Cuatrimoto",
+      "weekly": 4021
+    },
+    {
+      "name": "Rex 350",
+      "year": 2027,
+      "amount": 98999,
+      "cc": 350,
+      "type": "Cuatrimoto",
+      "weekly": 4147
+    },
+    {
+      "name": "Rex 550",
+      "year": 2027,
+      "amount": 138999,
+      "cc": 550,
+      "type": "Cuatrimoto",
+      "weekly": 5822
+    }
+  ]
+}
