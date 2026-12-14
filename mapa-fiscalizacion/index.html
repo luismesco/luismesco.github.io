@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b0710">
+<title>Mapa de procesos de fiscalización · Jurídico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#4b0710;--red:#8d1523;--gold:#bc9438;--paper:#fbf7f0;--ink:#27201d;--muted:#716660;--line:#dfd2bd;--ok:#2f6b3a;--warn:#9a6a10;--bad:#8d1523}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Montserrat,"Segoe UI",system-ui,sans-serif}
+.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+.top{background:var(--wine);color:#fff;border-bottom:7px solid var(--gold)}
+.top .wrap{padding:44px 0 34px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:600}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:8px 0 10px;font-weight:700}
+.top p{max-width:760px;margin:0;color:#f1e7da}
+.stamp{margin-top:16px;font-size:12px;color:#e7d6bf}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:14px 14px 11px;font:600 14px Montserrat,system-ui,sans-serif;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected=true]{color:var(--wine);border-color:var(--gold)}
+section.view{display:none;padding:28px 0 60px}
+section.view.on{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 13px Montserrat,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+input[type=search],input[type=date],input[type=number],select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:14px Montserrat,system-ui,sans-serif;color:var(--ink)}
+input[type=search]{flex:1;min-width:220px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:-6px 0 18px}
+.b{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px}
+.b.s{background:#e6f0e5;color:var(--ok)}.b.p{background:#f6ecd6;color:var(--warn)}.b.c{background:#f5dfe1;color:var(--bad)}
+.group{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.group h2{font-size:18px;margin:0;color:var(--wine)}.group span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,transform .15s}
+.card:hover,.card:focus-visible{border-color:var(--gold);transform:translateY(-2px);outline:none}
+.card .ic{width:42px;height:42px;border-radius:11px;background:var(--paper);display:grid;place-items:center;color:var(--red)}
+.card h3{margin:0;font-size:15.5px;line-height:1.3}
+.card p{margin:0;font-size:13px;color:var(--muted)}
+.card .meta{font-size:12px;color:var(--wine);font-weight:600;margin-top:auto}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* panel */
+.scrim{position:fixed;inset:0;background:rgba(39,32,29,.45);display:none;z-index:20}
+.scrim.on{display:block}
+aside.panel{position:fixed;top:0;right:0;height:100%;width:min(760px,100%);background:var(--paper);z-index:21;transform:translateX(100%);transition:transform .22s ease;overflow-y:auto;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+aside.panel.on{transform:none}
+.ph{background:var(--wine);color:#fff;padding:26px 28px 20px;border-bottom:5px solid var(--gold);position:sticky;top:0;z-index:2}
+.ph h2{margin:4px 0 6px;font-size:22px;line-height:1.25}
+.ph p{margin:0;color:#f1e7da;font-size:14px}
+.close{position:absolute;top:14px;right:16px;background:none;border:0;color:#fff;cursor:pointer;padding:6px}
+.pb{padding:22px 28px 60px}
+.pb h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);margin:26px 0 10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.fact b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.actors{display:flex;flex-wrap:wrap;gap:8px}
+.actor{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 7px;font-size:12.5px;font-weight:600;cursor:help}
+.actor svg{width:17px;height:17px;color:var(--red)}
+ol.steps{list-style:none;margin:0;padding:0;position:relative}
+ol.steps:before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:var(--line)}
+ol.steps li{position:relative;padding:0 0 16px 50px}
+.num{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;border:3px solid var(--paper)}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step .who{font-size:12px;font-weight:600;color:var(--red);display:flex;align-items:center;gap:6px}
+.step .who svg{width:16px;height:16px}
+.step .what{font-weight:600;margin:3px 0 8px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:13px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+.kv dd.dj{color:var(--wine);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12.5px;cursor:pointer}
+.tag:hover{border-color:var(--gold)}
+.note{background:#fff8e8;border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 10px 10px 0;font-size:13.5px}
+.recs{display:flex;flex-wrap:wrap;gap:8px}
+.rec{display:inline-flex;gap:6px;align-items:center;background:var(--wine);color:#fff;border:0;border-radius:10px;padding:8px 12px;font:600 13px Montserrat,system-ui,sans-serif;cursor:pointer}
+.rec svg{width:16px;height:16px}
+/* glosario y teoría */
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.term{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.term b{color:var(--wine)}.term p{margin:4px 0 0;font-size:13.5px}
+.term small{display:block;margin-top:6px;color:var(--muted);font-size:11.5px}
+.term.hl{border-color:var(--gold);box-shadow:0 0 0 3px #f3e6c8}
+.th{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.th h3{margin:0 0 6px;font-size:16px;color:var(--wine)}
+.th p{margin:0;font-size:14px}.th .au{margin-top:8px;font-size:13px;color:var(--muted);font-style:italic}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 26px}
+.pyr div{background:var(--wine);color:#fff;border-radius:8px;padding:9px 12px;text-align:center;font-size:13px;font-weight:600}
+.pyr div:nth-child(2){background:var(--red)}.pyr div:nth-child(3){background:#a9763a}.pyr div:nth-child(4){background:var(--gold);color:var(--ink)}
+/* tablas */
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f4ece0;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+tr:last-child td{border-bottom:0}
+.tblwrap{overflow-x:auto}
+td a{color:var(--red);font-weight:600;cursor:pointer;text-decoration:underline}
+/* calculadora */
+.calc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end;margin-bottom:24px}
+.calc label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+.out{grid-column:1/-1;background:var(--paper);border-radius:10px;padding:14px;font-size:14px}
+.out strong{color:var(--wine);font-size:18px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12px;color:var(--muted)}
+@media (max-width:600px){.pb,.ph{padding-left:18px;padding-right:18px}.kv{grid-template-columns:1fr}.kv dt{margin-top:4px}}
+@media print{nav.tabs,.tools,.scrim{display:none}section.view{display:block}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="eyebrow">Jurídico de fiscalización</div>
+ <h1>Mapa de procesos de fiscalización</h1>
+ <p>Todos los procedimientos que pueden llegar al área: quién interviene, qué hace el área en cada paso, plazos, fundamentos, formatos, autoridad que resuelve, recursos, glosario y teoría.</p>
+ <div class="stamp" id="stamp"></div>
+</div></header>
+
+<nav class="tabs" role="tablist"><div class="wrap">
+ <button role="tab" data-v="procs" aria-selected="true">Procedimientos</button>
+ <button role="tab" data-v="flujo" aria-selected="false">Ruta completa</button>
+ <button role="tab" data-v="plazos" aria-selected="false">Plazos y calculadora</button>
+ <button role="tab" data-v="actores" aria-selected="false">Quién interviene</button>
+ <button role="tab" data-v="glos" aria-selected="false">Glosario</button>
+ <button role="tab" data-v="teo" aria-selected="false">Teoría</button>
+ <button role="tab" data-v="fuentes" aria-selected="false">Fuentes</button>
+</div></nav>
+
+<main class="wrap">
+ <section class="view on" id="v-procs">
+  <div class="tools" id="chips"></div>
+  <div class="tools"><input type="search" id="q" placeholder="Buscar: artículo, plazo, formato, término… (p. ej. 80.1.d, confronta, EYO-08)"></div>
+  <div class="legend"><span class="b s">✓ cotejado</span> con el texto vigente <span class="b p">≈ parcial</span> fuente secundaria o solo título <span class="b c">? por confirmar</span></div>
+  <div id="list"></div>
+ </section>
+
+ <section class="view" id="v-flujo">
+  <p>La ruta típica de una observación: del registro contable a la sentencia firme y al cobro. Toca cada etapa para abrir su procedimiento.</p>
+  <div id="flow"></div>
+ </section>
+
+ <section class="view" id="v-plazos">
+  <div class="calc">
+   <label>Fecha de notificación<input type="date" id="cf"></label>
+   <label>Plazo<input type="number" id="cn" min="1" value="4"></label>
+   <label>Cómputo<select id="ct"><option value="h">Días hábiles (fuera de proceso, y RAP de informe anual)</option><option value="n">Días naturales (proceso electoral)</option></select></label>
+   <div class="out" id="co">Elige la fecha de notificación.</div>
+  </div>
+  <div class="tblwrap"><table id="tplazos"></table></div>
+ </section>
+
+ <section class="view" id="v-actores"><div class="gl" id="actl"></div></section>
+ <section class="view" id="v-glos">
+  <div class="tools"><input type="search" id="gq" placeholder="Buscar término"></div>
+  <div class="gl" id="gll"></div>
+ </section>
+ <section class="view" id="v-teo">
+  <h3 style="color:var(--wine);margin-top:0">Jerarquía normativa aplicada a la fiscalización</h3>
+  <div class="pyr">
+   <div style="width:min(300px,100%)">CPEUM · art. 41</div>
+   <div style="width:min(460px,100%)">Leyes generales · LGIPE · LGPP · LGSMIME</div>
+   <div style="width:min(620px,100%)">Reglamentos del INE · Fiscalización · Procedimientos sancionadores</div>
+   <div style="width:min(780px,100%)">Acuerdos, lineamientos, jurisprudencia y criterios</div>
+  </div>
+  <div class="gl" id="teol"></div>
+ </section>
+ <section class="view" id="v-fuentes">
+  <div class="tblwrap"><table id="tfu"></table></div>
+  <p class="note" style="margin-top:18px">Herramienta de consulta interna. No sustituye la lectura del texto vigente: antes de citar en un escrito, coteja el artículo y el acuerdo del periodo. Las marcas de verificación indican qué tan seguro es cada dato.</p>
+ </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true" role="dialog"></aside>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* Datos del mapa. Cada paso: [actor, qué pasa, qué hace el área jurídica, plazo, fundamento, formato, verificación]
+   verificación: s = cotejado con texto vigente; p = parcial (fuente secundaria o solo título); c = por confirmar */
+window.DJFA = {
+corte: "14 de diciembre de 2026",
+versiones: "CPEUM DOF 07-10-2026 · LGIPE DOF 02-06-2026 · LGPP texto restituido por AI 71/2023 (DOF 24-11-2023) · LGSMIME DOF 14-11-2025 · RF INE/CG263/2014 reformado por INE/CG522/2023 · RPSMF INE/CG264/2014 reformado por INE/CG523/2023 y CG597/2023",
+
+grupos: [
+ {id:"rev", n:"Revisión de informes", c:"Obligaciones periódicas y su auditoría"},
+ {id:"san", n:"Procedimientos sancionadores", c:"Quejas, oficiosos y requerimientos"},
+ {id:"res", n:"Resolución", c:"Dictamen consolidado y Consejo General"},
+ {id:"imp", n:"Impugnación", c:"Medios ante el TEPJF"},
+ {id:"eje", n:"Ejecución y cierre", c:"Cobro, remanentes, cumplimiento y liquidación"},
+ {id:"ope", n:"Operación continua", c:"SIF, avisos, consultas y ámbito local"}
+],
+
+actores: {
+ dj:{n:"Área jurídica de fiscalización", i:"shield", d:"Defiende al partido: responde oficios, contesta emplazamientos, ofrece pruebas, redacta demandas y vigila plazos."},
+ fin:{n:"Finanzas del partido", i:"coins", d:"Órgano interno responsable de administrar recursos y presentar informes (LGPP 43.1.c y 77)."},
+ rep:{n:"Representación ante el Consejo General", i:"user", d:"Recibe notificaciones y suscribe o presenta medios de impugnación."},
+ cand:{n:"Personas precandidatas y candidatas", i:"users", d:"Responsables solidarias de sus informes (LGPP 79)."},
+ utf:{n:"Unidad Técnica de Fiscalización (UTF)", i:"search", d:"Revisa informes, audita, requiere, investiga quejas y oficiosos y propone dictámenes (LGIPE 196 y 199)."},
+ cof:{n:"Comisión de Fiscalización (COF)", i:"panel", d:"Cinco consejerías. Aprueba, modifica o rechaza dictámenes y proyectos; resuelve consultas (LGIPE 192)."},
+ cg:{n:"Consejo General del INE", i:"building", d:"Resuelve en definitiva dictámenes y procedimientos e impone sanciones (LGIPE 191)."},
+ jge:{n:"Junta General Ejecutiva del INE", i:"building", d:"Emite la declaratoria de pérdida de registro por votación (LGPP 95.1)."},
+ dea:{n:"Dirección Ejecutiva de Administración", i:"coins", d:"Recibe el pago de multas y aplica descuentos (LGIPE 458.7)."},
+ ople:{n:"Organismo Público Local Electoral", i:"pin", d:"Ejecuta sanciones locales; puede recibir fiscalización delegada (CPEUM 41.V.C)."},
+ terc:{n:"Proveedores y terceros", i:"truck", d:"Confirman operaciones (circularizaciones) y deben responder a la UTF."},
+ aut:{n:"SAT, UIF, CNBV y otras autoridades", i:"bank", d:"Entregan información protegida por secretos bancario, fiduciario y fiscal (LGIPE 200)."},
+ quej:{n:"Persona o partido quejoso", i:"mail", d:"Presenta la queja con pruebas (RPSMF 29)."},
+ ss:{n:"Sala Superior del TEPJF", i:"gavel", d:"Resuelve RAP contra órganos centrales y campañas de elección federal mayor y gubernaturas."},
+ sr:{n:"Salas Regionales del TEPJF", i:"gavel", d:"Resuelven RAP de informes anuales estatales (AG 1/2017) y campañas de mayoría, ayuntamientos y congresos locales."},
+ int:{n:"Persona interventora", i:"key", d:"Administra y liquida el patrimonio del partido que pierde registro (LGPP 97)."},
+ teso:{n:"TESOFE o tesorería estatal", i:"bank", d:"Recibe el remanente de la liquidación (LGPP 97.1.d.VI)."}
+},
+
+procs: [
+/* ===================== REVISIÓN DE INFORMES ===================== */
+{id:"anual", g:"rev", i:"doc", n:"Informe anual de partidos",
+ r:"Auditoría del gasto ordinario de todo un ejercicio. Es el procedimiento que más conclusiones sancionatorias genera fuera de proceso.",
+ cuando:"Cada año, sobre el ejercicio anterior.",
+ act:["fin","dj","rep","utf","cof","cg","terc","aut","ss","sr"],
+ pasos:[
+  ["fin","Registra cada operación en el SIF durante el ejercicio","Revisa que los contratos y avisos lleguen a tiempo y conserva soporte para la defensa","Hasta 3 días después de la operación","RF 38.1; LGPP 60 y 61.1.f","—","p"],
+  ["fin","Presenta el informe anual con estado patrimonial, inventario y dictamen de auditor externo","Verifica firmas, representación y anexos","60 días después del 31 de diciembre (para el ejercicio 2025 el CG fijó el 6 de abril de 2026)","LGPP 78.1.b; INE/CG1507/2025","—","s"],
+  ["utf","Revisa el informe y puede pedir documentación en todo momento","Atiende requerimientos y documenta lo entregado","60 días","LGPP 80.1.b.I; RF 289","Respuesta a requerimiento","s"],
+  ["utf","Notifica el primer oficio de errores y omisiones","Clasifica observaciones, arma la respuesta y pide por escrito los documentos de terceros que sostengan cada observación","10 días para responder","LGPP 80.1.b.II; RF 291 y 293","01 ESQUELETO EyO 1er periodo · 02 BANCO ARGUMENTOS EyO · EYO-06 a EYO-09","s"],
+  ["utf","Celebra la confronta de documentos","Solicita la confronta y lleva el soporte para contrastarlo con la UTF","Se convoca a más tardar un día antes de que venza la respuesta","RF 295; LGIPE 429 (por analogía)","Solicitud de confronta","p"],
+  ["utf","Notifica el segundo oficio sobre lo no subsanado","Responde punto por punto; es la última oportunidad de audiencia del periodo","5 días improrrogables","LGPP 80.1.b.III; RF 294","07 ESQUELETO EyO 2o periodo","s"],
+  ["utf","Elabora dictamen consolidado y proyecto de resolución","Prepara la matriz de conclusiones para el posible RAP","20 días desde que vence la revisión o la rectificación","LGPP 80.1.b.IV y 81","—","s"],
+  ["cof","Aprueba el dictamen y lo presenta al Consejo General","Sigue la sesión y pide a la representación que fije postura","10 días; presentación en 72 horas","LGPP 80.1.b.V-VI","—","s"],
+  ["cg","Aprueba dictamen y resolución e impone sanciones","Obtiene el engrose y calcula el plazo del RAP","10 días","LGPP 80.1.b.VI; LGIPE 191.1.c y g; 456","—","s"],
+  ["dj","Impugna","Presenta RAP; en informe anual se cuentan días hábiles aunque haya proceso electoral","4 días","LGSMIME 7.2, 8 y 40-48; SUP-RAP-3/2024","FORMATO RAP","s"]
+ ],
+ aut:"Consejo General del INE (resuelve); UTF y COF instruyen.",
+ rec:["rap"],
+ gl:["SIF","EyO","Confronta","Dictamen consolidado","Conclusión sancionatoria","Falta formal","Falta sustantiva","Auditor externo","Actividades específicas","Liderazgo político de las mujeres"],
+ te:["audiencia","legalidad","estricta","prueba","exhaustividad"],
+ nota:"Para el ejercicio 2025 el acuerdo INE/CG1507/2025 ajustó el calendario: primer oficio el 14 de agosto, respuesta el 28 de agosto, segundo oficio el 21 de septiembre, respuesta el 28 de septiembre y aprobación del CG el 3 de diciembre de 2026 (cotejar contra el PDF del acuerdo)."},
+
+{id:"trim", g:"rev", i:"cal", n:"Informes trimestrales",
+ r:"Reporte de avance del gasto ordinario. Son informativos: sirven de precedente para la revisión anual.",
+ cuando:"Cada trimestre, salvo en el año del proceso electoral federal.",
+ act:["fin","dj","utf"],
+ pasos:[
+  ["fin","Presenta el informe del trimestre","Revisa congruencia con lo que se informará en el anual","30 días después de concluir el trimestre","LGPP 78.1.a","—","s"],
+  ["utf","Notifica errores u omisiones para que se subsanen","Corrige ahora para no arrastrar observaciones al anual","Según el oficio","LGPP 80.1.a; RF 292","Respuesta a observaciones trimestrales","s"]
+ ],
+ aut:"UTF (no hay sanción directa; es precedente del anual).",
+ rec:[],
+ gl:["SIF","EyO"],
+ te:["preclusion","certeza"]},
+
+{id:"precamp", g:"rev", i:"flag", n:"Informes de precampaña",
+ r:"Un informe por cada precandidatura. Corre en proceso electoral: todos los días son hábiles.",
+ cuando:"Al concluir las precampañas.",
+ act:["cand","fin","dj","utf","cof","cg","ss","sr"],
+ pasos:[
+  ["fin","Presenta un informe por precandidatura; el gasto de procesos internos va al informe anual","Verifica que ninguna precandidatura quede sin informe","10 días después de concluir la precampaña","LGPP 79.1.a.I-IV","—","s"],
+  ["utf","Revisa los informes","Atiende requerimientos","15 días","LGPP 80.1.c.I","—","s"],
+  ["utf","Notifica errores y omisiones a partido y precandidaturas","Responde y cuida la audiencia de cada precandidatura","7 días","LGPP 80.1.c.II; juris 26/2015","EYO-06-PRE · EYO-07-PRE · EYO-08-PRE · EYO-09-APRE / AESPPRE","s"],
+  ["utf","Elabora dictamen y proyecto","Prepara la defensa de conclusiones","10 días","LGPP 80.1.c.III","—","s"],
+  ["cof","Aprueba y presenta al CG","Sigue la sesión","6 días; presentación en 72 horas","LGPP 80.1.c.IV-V","—","s"],
+  ["cg","Resuelve; también las quejas de precampaña presentadas dentro de los 7 días siguientes al cierre","Revisa qué quejas se resolvieron con el dictamen","6 días","LGPP 80.1.c.V; RPSMF 39","—","s"],
+  ["dj","Impugna","RAP en días naturales (proceso electoral)","4 días","LGSMIME 7.1 y 8","FORMATO RAP","s"]
+ ],
+ aut:"Consejo General del INE.",
+ rec:["rap","jdc"],
+ gl:["Precampaña","Responsable solidario","EyO","Gasto no reportado","Prorrateo","Días naturales"],
+ te:["audiencia","solidaria","legalidad"],
+ nota:"La propaganda de precampaña que siga en la vía pública se suma al gasto de campaña de quien gane (LGPP 79.1.a.V)."},
+
+{id:"camp", g:"rev", i:"mega", n:"Informes de campaña",
+ r:"Fiscalización en tiempo real, por periodos de 30 días. De aquí sale el rebase de tope que puede llevar a la nulidad de la elección.",
+ cuando:"Durante toda la campaña.",
+ act:["cand","fin","dj","utf","cof","cg","terc","ss","sr"],
+ pasos:[
+  ["fin","Registra en tiempo real y avisa contratos","Vigila avisos de contratación y que no haya pagos de entes prohibidos","3 días por operación y por contrato","RF 38; LGPP 61.1.f.III","—","p"],
+  ["utf","Monitorea espectaculares, vía pública, medios impresos e internet y hace visitas de verificación","Pide copia de actas y testigos; registra lo que se objetará","Durante la campaña","RF 297-303, 318-320 y 379","EYO-06-CAM (hallazgos de visitas)","p"],
+  ["fin","Presenta un informe por periodo de 30 días","Revisa prorrateo entre candidaturas beneficiadas","3 días después de cerrar cada periodo","LGPP 79.1.b.III; 83","—","s"],
+  ["utf","Revisa cada informe","Atiende requerimientos","10 días por informe","LGPP 80.1.d.II","—","s"],
+  ["utf","Notifica errores y omisiones","Responde, objeta la valuación con matriz de precios y acredita prorrateo","5 días","LGPP 80.1.d.III; RF 27","EYO-07-CAM · EYO-08-CAM · EYO-09-ACAM / AESPCAM","s"],
+  ["utf","Elabora dictamen y propuesta","Calcula si hay riesgo de rebase de tope","10 días desde que concluye la revisión del último informe","LGPP 80.1.d.IV","—","s"],
+  ["cof","Vota y presenta al CG","Sigue la sesión","6 días","LGPP 80.1.d.V","—","s"],
+  ["cg","Resuelve dictamen y quejas de campaña presentadas hasta 15 días antes; da vista al TEPJF si hay rebase, recursos ilícitos o públicos","Revisa vistas y quejas no resueltas","6 días improrrogables","LGPP 80.1.d.VI; RPSMF 40","—","s"],
+  ["dj","Impugna y, si hay rebase, prepara la defensa en el juicio de nulidad","RAP en días naturales; coordina con la defensa de la elección","4 días","LGSMIME 7.1, 8; CPEUM 41.VI","FORMATO RAP","s"]
+ ],
+ aut:"Consejo General del INE. Sala Superior o Regional según el tipo de elección.",
+ rec:["rap","nul","jdc"],
+ gl:["Tope de gastos","Prorrateo","Matriz de precios","Valor razonable","Gasto no reportado","Monitoreo","Visita de verificación","Rebase de tope","Días naturales"],
+ te:["equidad","audiencia","solidaria","proporcionalidad"],
+ nota:"Con el valor más alto de la matriz de precios se valúa el gasto no reportado y se suma a la campaña beneficiada (RF 27)."},
+
+{id:"asp", g:"rev", i:"users", n:"Aspirantes y candidaturas independientes",
+ r:"No llega como defensa del partido, pero el área lo usa para quejas contra competidores y para comparar criterios.",
+ cuando:"Periodo de apoyo ciudadano y campaña independiente.",
+ act:["quej","dj","utf","cof","cg"],
+ pasos:[
+  ["utf","Revisa el informe de ingresos y egresos del apoyo ciudadano","Puede aportar pruebas si el partido presentó queja","El aspirante informa dentro de 30 días tras el apoyo ciudadano; sin informe se niega el registro","LGIPE 378, 380, 425 y 430","—","s"],
+  ["utf","Revisa informes de campaña independiente con las reglas de la LGPP","Igual que en campaña de partidos","Plazos del art. 80 LGPP","LGIPE 426-431","—","s"]
+ ],
+ aut:"Consejo General del INE.",
+ rec:["rap"],
+ gl:["Aspirante","Tope de gastos"],
+ te:["equidad"]},
+
+/* ===================== SANCIONADORES ===================== */
+{id:"queja", g:"san", i:"mail", n:"Queja en materia de fiscalización (como denunciado)",
+ r:"Un tercero denuncia gastos o ingresos no reportados. Fuera de proceso, plazos en días hábiles.",
+ cuando:"En cualquier momento dentro de 3 años desde los hechos.",
+ act:["quej","utf","dj","rep","cof","cg"],
+ pasos:[
+  ["quej","Presenta la queja con pruebas","Revisa si es frívola, extemporánea o sin pruebas para pedir desechamiento","Dentro de 3 años desde los hechos o su conocimiento","RPSMF 29 y 30","—","s"],
+  ["utf","Previene si faltan requisitos","—","3 días hábiles improrrogables para el quejoso","RPSMF 33","—","s"],
+  ["utf","Admite o desecha","Revisa la cédula en estrados","5 días (hasta 30 con diligencias previas)","RPSMF 34.1","—","s"],
+  ["utf","Emplaza al partido y corre traslado","Contesta, ofrece pruebas, se deslinda si procede y objeta pruebas","5 días hábiles improrrogables","RPSMF 35.1","03 ESQUELETO Contestación a emplazamiento","s"],
+  ["utf","Requiere información a partido, autoridades y terceros","Responde dentro del plazo y deja constancia","5 días","RPSMF 36; LGIPE 200","Respuesta a requerimiento","s"],
+  ["utf","Cierra la instrucción y abre alegatos","Presenta alegatos con síntesis de defensa","72 horas","RPSMF 35.2","Escrito de alegatos","s"],
+  ["utf","Presenta proyecto a la COF","Monitorea la ampliación del plazo","90 días desde la admisión, ampliables","RPSMF 34.4","—","s"],
+  ["cg","Resuelve","Analiza la resolución y prepara RAP","—","LGIPE 191.1.g; RPSMF 25","—","s"],
+  ["dj","Impugna","RAP","4 días","LGSMIME 8 y 42","FORMATO RAP","s"]
+ ],
+ aut:"Consejo General del INE.",
+ rec:["rap"],
+ gl:["Queja","Prevención","Desechamiento","Frivolidad","Emplazamiento","Alegatos","Deslinde","Prescripción","Ampliación de objeto"],
+ te:["inocencia","audiencia","ius","culpa","prueba","prescripcion"],
+ nota:"La facultad para fincar responsabilidad prescribe en 5 años desde el acuerdo de inicio o admisión (RPSMF 34.3)."},
+
+{id:"quejaPE", g:"san", i:"clock", n:"Queja vinculada a proceso electoral",
+ r:"Misma queja, con reglas aceleradas: días naturales, 48 horas para requerimientos y resolución junto con el dictamen.",
+ cuando:"Durante precampaña, apoyo ciudadano o campaña.",
+ act:["quej","utf","dj","cof","cg","ss","sr"],
+ pasos:[
+  ["quej","Presenta la queja con pruebas","Revisa si solo se apoya en monitoreo (posible sobreseimiento)","Hasta 15 días antes de que se apruebe el dictamen para resolverse con él","RPSMF 40 y 41","—","s"],
+  ["utf","Previene","—","72 horas","RPSMF 41","—","s"],
+  ["utf","Emplaza","Contesta con pruebas","5 días naturales improrrogables","RPSMF 41","03 ESQUELETO Contestación a emplazamiento","s"],
+  ["utf","Requiere información","Responde","48 horas","RPSMF 41","Respuesta a requerimiento","s"],
+  ["utf","Abre alegatos","Presenta alegatos","72 horas","RPSMF 41","Escrito de alegatos","s"],
+  ["cg","Resuelve a más tardar con el dictamen de campaña; da vista al TEPJF si hay rebase o recursos ilícitos","Prepara RAP y la defensa ante la nulidad","Sesión del dictamen","RPSMF 40.1-3","—","s"],
+  ["dj","Impugna","RAP en días naturales","4 días","LGSMIME 7.1 y 8","FORMATO RAP","s"]
+ ],
+ aut:"Consejo General del INE.",
+ rec:["rap","nul"],
+ gl:["Queja","Días naturales","Sobreseimiento","Rebase de tope","Emplazamiento"],
+ te:["inocencia","audiencia","equidad"]},
+
+{id:"oficioso", g:"san", i:"eye", n:"Procedimiento oficioso",
+ r:"La propia autoridad abre la investigación, casi siempre por hechos que vio en la revisión de informes.",
+ cuando:"Lo ordenan el CG, la COF, la UTF o un OPLE.",
+ act:["cg","cof","utf","dj","rep"],
+ pasos:[
+  ["cg","Ordena iniciar el oficioso (a menudo en la resolución del dictamen)","Identifica la conclusión que lo origina","120 días desde la resolución si viene de revisión de informes; 3 años en otros casos","RPSMF 26.1-3","—","s"],
+  ["utf","Investiga y emplaza","Contesta como en la queja","5 días hábiles (naturales en proceso)","RPSMF 35 y 41","03 ESQUELETO Contestación a emplazamiento","s"],
+  ["utf","Alegatos y proyecto","Presenta alegatos","72 horas; proyecto en 90 días","RPSMF 34.4 y 35.2","Escrito de alegatos","s"],
+  ["cg","Resuelve","Prepara RAP","—","LGIPE 191.1.g","—","s"],
+  ["dj","Impugna","Revisa si el inicio fue oportuno (120 días)","4 días","LGSMIME 8","FORMATO RAP","s"]
+ ],
+ aut:"Consejo General del INE.",
+ rec:["rap"],
+ gl:["Oficioso","Prescripción","Emplazamiento","Vista"],
+ te:["prescripcion","legalidad","inocencia","nonbis"],
+ nota:"Las vistas que solo muestren un beneficio económico cuantificable no son motivo de oficioso (RPSMF 26.6)."},
+
+{id:"quejaAct", g:"san", i:"send", n:"Presentar queja contra otro sujeto",
+ r:"El área como parte actora: denuncia gastos no reportados o financiamiento prohibido de competidores.",
+ cuando:"En cualquier momento; en campaña conviene presentarla al menos 15 días antes del dictamen.",
+ act:["dj","rep","utf","cg"],
+ pasos:[
+  ["dj","Integra la queja: hechos, pruebas, monto estimado y sujeto denunciado","Evita la frivolidad y aporta pruebas mínimas","Dentro de 3 años; en proceso, ligada al calendario del dictamen","RPSMF 29, 30 y 40; LGIPE 440.1.e","Escrito de queja","s"],
+  ["utf","Previene o admite","Desahoga la prevención","3 días hábiles (72 horas en proceso)","RPSMF 33 y 41","Desahogo de prevención","s"],
+  ["cg","Resuelve","Si se declara infundada o se desecha, analiza RAP","—","RPSMF 31","—","s"],
+  ["dj","Impugna","RAP como quejoso","4 días","LGSMIME 8 y 45","FORMATO RAP","s"]
+ ],
+ aut:"Consejo General del INE.",
+ rec:["rap"],
+ gl:["Queja","Frivolidad","Desechamiento","Prevención"],
+ te:["prueba","equidad"]},
+
+{id:"req", g:"san", i:"search", n:"Requerimientos, circularizaciones y secretos",
+ r:"La UTF pide información al partido, a proveedores y a autoridades financieras. Es un acto intraprocesal: se combate con la resolución final.",
+ cuando:"En cualquier etapa de revisión o investigación.",
+ act:["utf","dj","fin","terc","aut"],
+ pasos:[
+  ["utf","Requiere documentación al partido","Responde completo y en plazo; deja acuse de lo entregado","Según el oficio; 5 días en quejas (48 horas en proceso)","LGPP 25.1.k; RPSMF 36 y 41","Respuesta a requerimiento","s"],
+  ["utf","Circulariza a proveedores y terceros","Pide conocer el resultado si se usará en su contra","—","RF 331-332; LGIPE 199","—","p"],
+  ["aut","Entregan información protegida por secretos bancario, fiduciario y fiscal","Revisa que se haya puesto a la vista antes de sancionar","5 días","LGIPE 190.3 y 200; RF 333","—","s"]
+ ],
+ aut:"UTF.",
+ rec:[],
+ gl:["Circularización","Secreto bancario","Requerimiento"],
+ te:["audiencia","definitividad"],
+ nota:"Criterio útil: SUP-RAP-158/2025 revocó una sanción basada en información de terceros que la UTF no puso a la vista del partido."},
+
+/* ===================== RESOLUCIÓN ===================== */
+{id:"dictamen", g:"res", i:"gavel", n:"Dictamen consolidado y resolución del Consejo General",
+ r:"El punto de llegada de toda revisión: cada conclusión se califica e individualiza para fijar la sanción.",
+ cuando:"Al cierre de cada revisión o procedimiento.",
+ act:["utf","cof","cg","rep","dj"],
+ pasos:[
+  ["utf","Redacta conclusiones y propone sanciones","Clasifica cada conclusión: formal o sustantiva","—","LGPP 81; RF 334-336","—","p"],
+  ["cof","Aprueba, modifica o rechaza","Sigue votos y engroses","—","LGIPE 192","—","s"],
+  ["cg","Califica la falta e individualiza la sanción","Revisa gravedad, capacidad económica, reincidencia y beneficio","—","LGIPE 456 y 458.5-6","—","s"],
+  ["cg","Ordena publicar sinopsis y resoluciones","Obtiene el engrose: el plazo del RAP corre desde su notificación","—","LGPP 82","—","s"]
+ ],
+ aut:"Consejo General del INE.",
+ rec:["rap"],
+ gl:["Dictamen consolidado","Conclusión sancionatoria","Individualización","Capacidad económica","Reincidencia","Engrose","UMA"],
+ te:["proporcionalidad","motivacion","exhaustividad","nonreformatio"],
+ nota:"Sanciones a partidos: amonestación; multa de hasta 10,000 UMA (en rebase, un tanto igual al exceso); reducción de hasta 50% de ministraciones; interrupción de propaganda; cancelación del registro en casos graves y reiterados (LGIPE 456.1.a)."},
+
+/* ===================== IMPUGNACIÓN ===================== */
+{id:"rap", g:"imp", i:"up", n:"Recurso de apelación (RAP)",
+ r:"El medio principal contra dictámenes, resoluciones y sanciones del INE en fiscalización.",
+ cuando:"Dentro de 4 días desde la notificación.",
+ act:["dj","rep","cg","ss","sr"],
+ pasos:[
+  ["dj","Redacta y presenta la demanda ante la autoridad responsable","Agravios por conclusión, pruebas, firma autógrafa o electrónica válida","4 días; en proceso todos los días; en informe anual días hábiles","LGSMIME 7, 8, 9, 40-45","FORMATO RAP","s"],
+  ["cg","Publica la demanda en estrados","Revisa si comparecen terceros interesados","72 horas","LGSMIME 17.1.b","—","s"],
+  ["cg","Remite expediente e informe circunstanciado","Revisa el informe circunstanciado","24 horas","LGSMIME 18.1","—","s"],
+  ["ss","Requiere, admite e instruye","Desahoga requerimientos","24 horas para requisitos; admisión en no más de 6 días","LGSMIME 19","—","s"],
+  ["ss","Resuelve","Sigue la sesión pública","12 días desde la admisión","LGSMIME 47.2","—","s"],
+  ["ss","Notifica la sentencia","Calcula plazos de cumplimiento o de REC","A más tardar al día siguiente","LGSMIME 48.2","—","s"]
+ ],
+ aut:"Sala Superior: órganos centrales, campañas de Presidencia, RP federal y gubernaturas. Salas Regionales: informes anuales estatales (AG 1/2017) y campañas de mayoría federal, ayuntamientos y congresos locales (SUP-RAP-257/2024-Acuerdo1).",
+ rec:["rec"],
+ gl:["RAP","Agravio","Informe circunstanciado","Tercero interesado","Estrados","Días hábiles","Días naturales","Engrose","Definitividad"],
+ te:["definitividad","nonreformatio","exhaustividad","motivacion"],
+ nota:"El RAP procede en cualquier tiempo contra la determinación y aplicación de sanciones (LGSMIME 42); conviene no depender de ello y presentar dentro de los 4 días."},
+
+{id:"rec", g:"imp", i:"up2", n:"Recurso de reconsideración (REC)",
+ r:"Contra sentencias de fondo de Salas Regionales. Procedencia excepcional: temas de constitucionalidad o importancia.",
+ cuando:"3 días desde la notificación.",
+ act:["dj","rep","sr","ss"],
+ pasos:[
+  ["dj","Presenta ante la Sala Regional","Justifica el requisito especial de procedencia","3 días","LGSMIME 61, 62 y 66","Demanda de REC","p"],
+  ["ss","Resuelve","—","—","LGSMIME 61-70","—","p"]
+ ],
+ aut:"Sala Superior del TEPJF.",
+ rec:[],
+ gl:["REC","Definitividad"],
+ te:["definitividad"]},
+
+{id:"jdc", g:"imp", i:"user", n:"Defensa de personas candidatas sancionadas",
+ r:"Cuando la sanción recae en la persona (multa o pérdida del registro), puede acudir por su propio derecho.",
+ cuando:"4 días desde la notificación.",
+ act:["cand","dj","ss","sr"],
+ pasos:[
+  ["cand","Impugna la sanción personal","El área coordina argumentos con los del partido para no contradecirse","4 días","LGSMIME 8; LGIPE 456.1.c","Demanda (asesoría)","c"]
+ ],
+ aut:"Sala del TEPJF que corresponda.",
+ rec:[],
+ gl:["Responsable solidario"],
+ te:["solidaria","proporcionalidad"],
+ nota:"Por confirmar la vía (JDC o RAP) que usa cada Sala para personas candidatas en materia de fiscalización."},
+
+{id:"nul", g:"imp", i:"alert", n:"Nulidad por rebase de tope de gastos",
+ r:"El dictamen de campaña puede probar un rebase del 5% del tope; si la diferencia entre primero y segundo lugar es menor a 5%, se presume determinante.",
+ cuando:"Tras los cómputos, en el juicio de inconformidad o su equivalente local.",
+ act:["dj","cg","ss","sr"],
+ pasos:[
+  ["cg","Determina en el dictamen el gasto total y da vista al TEPJF","Revisa cifras del rebase y prorrateos","Sesión del dictamen","RPSMF 40.3; CPEUM 41.VI.a","—","s"],
+  ["dj","Defiende o promueve la nulidad","Acredita (o desvirtúa) que la violación es grave, dolosa y determinante","4 días desde el cómputo (federal)","LGSMIME 55.1 y 78 bis; CPEUM 41.VI","—","s"]
+ ],
+ aut:"Salas del TEPJF (federal) o tribunales locales (elecciones locales).",
+ rec:["rec"],
+ gl:["Rebase de tope","Determinancia","Tope de gastos"],
+ te:["equidad","certeza","proporcionalidad"],
+ nota:"Desde DOF 02-06-2026 la Base VI incluye también la injerencia extranjera que influya en los resultados (inciso d)."},
+
+/* ===================== EJECUCIÓN Y CIERRE ===================== */
+{id:"cumpl", g:"eje", i:"check", n:"Cumplimiento de sentencias (acatamiento)",
+ r:"Si el TEPJF revoca para efectos, el CG dicta una nueva resolución. Esa nueva resolución es un acto nuevo que puede impugnarse.",
+ cuando:"En el plazo que fije la sentencia.",
+ act:["cg","utf","dj","ss","sr"],
+ pasos:[
+  ["utf","Repone el procedimiento o recalcula según los efectos","Aporta lo que la sentencia permite y vigila que no se agrave la situación","Según la sentencia","Sentencia; LGSMIME 47-48","Escrito de cumplimiento","p"],
+  ["cg","Emite la resolución en acatamiento","Compara contra los efectos ordenados","Según la sentencia","—","—","p"],
+  ["dj","Promueve incidente de incumplimiento o nuevo RAP","Elige la vía según si hay exceso o defecto en el cumplimiento","Según el caso","Reglamento Interno del TEPJF (por confirmar)","Incidente o RAP","c"]
+ ],
+ aut:"La Sala que dictó la sentencia.",
+ rec:["rap"],
+ gl:["Acatamiento","Revocación para efectos"],
+ te:["nonreformatio","cosajuzgada"]},
+
+{id:"cobro", g:"eje", i:"coins", n:"Ejecución y cobro de sanciones",
+ r:"Las multas firmes se descuentan de las ministraciones mensuales, con topes.",
+ cuando:"Cuando la sanción queda firme.",
+ act:["cg","dea","ople","fin","dj"],
+ pasos:[
+  ["cg","La sanción queda firme al vencer el plazo de impugnación o al resolverse el medio","Lleva el registro de firmeza de cada conclusión","—","INE/CG61/2017","—","s"],
+  ["dea","Descuenta de las ministraciones","Revisa que se respeten los topes de descuento","Reducciones hasta 25% de la ministración mensual por resolución; multas en una exhibición en la siguiente ministración; descuento total hasta 50%","LGIPE 458.7; INE/CG61/2017; INE/CG626/2022","Escrito de aclaración de descuentos","s"],
+  ["ople","Ejecuta las sanciones de ámbito local sobre el financiamiento local","Revisa el ámbito de cobro","—","INE/CG61/2017","—","s"]
+ ],
+ aut:"INE (DEA) y OPLE para el ámbito local.",
+ rec:["rap"],
+ gl:["Ministración","Reducción de ministración","Multa","Firmeza","UMA"],
+ te:["proporcionalidad","acto"],
+ nota:"Las multas se destinan al órgano federal de ciencia y tecnología o a los estatales (LGIPE 458.8). La retención de remanentes no reintegrados tiene preferencia sobre las sanciones."},
+
+{id:"rema", g:"eje", i:"back", n:"Reintegro de remanentes de campaña",
+ r:"El financiamiento público de campaña no gastado se devuelve.",
+ cuando:"Cuando queda firme el dictamen de campaña.",
+ act:["fin","dj","utf","dea"],
+ pasos:[
+  ["utf","Determina el remanente en el dictamen","Revisa el cálculo y lo impugna con el dictamen","—","RF 222 Bis","—","p"],
+  ["fin","Reintegra","Verifica la fecha de firmeza","5 días hábiles después de que quede firme el dictamen","INE/CG61/2017","—","p"]
+ ],
+ aut:"INE.",
+ rec:["rap"],
+ gl:["Remanente","Firmeza"],
+ te:["acto"]},
+
+{id:"liq", g:"eje", i:"lock", n:"Pérdida de registro y liquidación",
+ r:"Si un partido no alcanza el umbral de votación, entra en prevención y luego en liquidación a cargo de una persona interventora.",
+ cuando:"Desde los cómputos distritales.",
+ act:["jge","cg","cof","int","dj","teso","ss"],
+ pasos:[
+  ["cof","Designa interventor de inmediato si los cómputos muestran menos del mínimo (periodo de prevención)","Notifica a la representación; el patrimonio queda inmovilizado","De inmediato","LGPP 97.1.a-c; RF 381-386; Reglas INE/CG1260/2018","—","s"],
+  ["jge","Emite la declaratoria de pérdida de registro (por votación); el CG en otras causales","Impugna la declaratoria","Tras los cómputos y resoluciones del TEPJF","LGPP 94 y 95","FORMATO RAP","s"],
+  ["int","Publica aviso de liquidación, determina obligaciones y recursos","Revisa la lista de créditos","—","LGPP 97.1.d.I-III; RF 387-390","—","s"],
+  ["int","Paga en orden: laborales, fiscales, proveedores y acreedores; las multas pendientes se inscriben como créditos","Defiende la prelación","—","LGPP 97.1.d.IV; RF 395; Reglas art. 13","—","s"],
+  ["teso","Recibe el remanente","—","—","LGPP 97.1.d.VI","—","s"],
+  ["dj","Impugna decisiones de la liquidación","Siempre hay garantía de audiencia","4 días","LGPP 97.1.d.VII; LGSMIME 8","—","p"]
+ ],
+ aut:"COF y UTF conducen; CG aprueba; interventor ejecuta.",
+ rec:["rap"],
+ gl:["Pérdida de registro","Periodo de prevención","Interventor","Prelación de créditos","TESOFE"],
+ te:["audiencia","acto"],
+ nota:"Dirigentes y candidaturas siguen obligados en materia de fiscalización hasta que concluyan la liquidación y los procedimientos (LGPP 96)."},
+
+/* ===================== OPERACIÓN CONTINUA ===================== */
+{id:"sif", g:"ope", i:"db", n:"Contabilidad en línea, avisos y proveedores",
+ r:"La prevención: casi todas las conclusiones nacen de un registro tardío, sin soporte o con un proveedor no inscrito.",
+ cuando:"Todos los días.",
+ act:["fin","dj","terc","utf"],
+ pasos:[
+  ["fin","Registra operaciones en el SIF","Revisa soporte: comprobante fiscal, contrato y pago bancarizado","Hasta 3 días; registrar fuera de plazo es falta sustantiva","RF 38; LGPP 60 y 63","—","p"],
+  ["fin","Avisa contratos","Revisa requisitos mínimos del contrato","Trimestral fuera de proceso; 3 días tras firmar en precampaña y campaña","LGPP 61.1.f y 62","—","s"],
+  ["fin","Conserva la documentación","—","Al menos 5 años","LGPP 61.1.e","—","s"],
+  ["fin","Rechaza aportaciones de entes prohibidos y de personas no identificadas","Revisa cuentas de origen y recibos","—","LGPP 54-56","EYO-09 (aclaraciones por aportación atribuida)","s"]
+ ],
+ aut:"UTF.",
+ rec:[],
+ gl:["SIF","RNP","Aviso de contratación","Ente prohibido","Aportación en especie"],
+ te:["estricta","transparencia"]},
+
+{id:"cons", g:"ope", i:"help", n:"Consultas a la autoridad fiscalizadora",
+ r:"Antes de gastar, el partido puede consultar a la COF sobre cómo registrar o comprobar.",
+ cuando:"Cuando haya duda sobre una operación.",
+ act:["dj","rep","cof","utf"],
+ pasos:[
+  ["dj","Formula la consulta","Plantea el caso concreto para obtener una respuesta útil","—","LGIPE 192.1","Escrito de consulta","p"],
+  ["cof","Responde","Analiza si la respuesta causa perjuicio para impugnarla","—","LGIPE 192.1","—","p"]
+ ],
+ aut:"Comisión de Fiscalización.",
+ rec:["rap"],
+ gl:["Consulta"],
+ te:["certeza"]},
+
+{id:"local", g:"ope", i:"pin", n:"Fiscalización en el ámbito local",
+ r:"El INE fiscaliza también lo local; puede delegar en un OPLE con 8 votos y reasumir.",
+ cuando:"Elecciones y financiamiento locales.",
+ act:["cg","ople","utf","dj","sr"],
+ pasos:[
+  ["cg","Decide si delega (verificando capacidad técnica) o mantiene la fiscalización","—","—","CPEUM 41.V.B y C; LGIPE 191.2 y 195","—","s"],
+  ["ople","Ejecuta sanciones sobre el financiamiento local","Revisa que el cobro se haga en el ámbito de la falta","—","INE/CG61/2017","—","s"],
+  ["dj","Impugna","Ante Sala Regional en informes anuales de comités estatales","4 días","AG 1/2017; LGSMIME 44.1.b","FORMATO RAP","s"]
+ ],
+ aut:"INE (o OPLE con delegación).",
+ rec:["rap"],
+ gl:["OPLE","Delegación"],
+ te:["federalismo"]}
+],
+
+glosario: {
+ "SIF":"Sistema Integral de Fiscalización: contabilidad en línea donde se registran operaciones (LGPP 60).",
+ "RNP":"Registro Nacional de Proveedores del INE; contratar con no inscritos genera observaciones.",
+ "EyO":"Oficio de errores y omisiones: la audiencia previa a la sanción en la revisión de informes.",
+ "Confronta":"Reunión para contrastar documentos con la UTF antes de que venza la respuesta (RF 295).",
+ "Dictamen consolidado":"Documento técnico con resultados, conclusiones y aclaraciones de la revisión (LGPP 81).",
+ "Conclusión sancionatoria":"Cada irregularidad del dictamen que se traduce en sanción; se impugna una por una.",
+ "Falta formal":"Irregularidad que afecta el deber de rendir cuentas sin daño directo a los bienes protegidos.",
+ "Falta sustantiva":"Irregularidad que afecta directamente la transparencia o el origen y destino lícito (p. ej. informe extemporáneo, juris 9/2016).",
+ "Auditor externo":"Firma el dictamen que acompaña al informe anual (LGPP 78.1.b).",
+ "Actividades específicas":"Educación, capacitación, investigación y tareas editoriales; mínimo 3% del ordinario (LGPP 51 y 74).",
+ "Liderazgo político de las mujeres":"Gasto etiquetado de 3% del ordinario (LGPP 51.1.a.V y 73).",
+ "Precampaña":"Actos para obtener la candidatura dentro del partido; se informa por precandidatura.",
+ "Responsable solidario":"Precandidaturas y candidaturas responden junto con el partido de sus informes (LGPP 79).",
+ "Gasto no reportado":"Gasto detectado por la UTF que no aparece en el informe; se valúa con matriz de precios.",
+ "Prorrateo":"Reparto de gasto genérico entre campañas beneficiadas según la tabla del art. 83 LGPP.",
+ "Tope de gastos":"Máximo de gasto por campaña que fija la autoridad.",
+ "Matriz de precios":"Tabla de valores de la UTF; para gasto no reportado se usa el valor más alto (RF 27).",
+ "Valor razonable":"Precio de mercado de un bien o servicio; base para valuar (RF 25-26).",
+ "Monitoreo":"Levantamiento de propaganda en vía pública, medios impresos e internet (RF 318-320, 379).",
+ "Visita de verificación":"Diligencia en eventos o casas de campaña para constatar gastos (RF 297-303).",
+ "Rebase de tope":"Gastar más del tope; si excede 5% puede anular la elección (CPEUM 41.VI.a).",
+ "Días naturales":"En proceso electoral todos los días y horas son hábiles (LGSMIME 7.1; RPSMF 9).",
+ "Días hábiles":"Fuera de proceso, sin sábados, domingos ni inhábiles (LGSMIME 7.2).",
+ "Aspirante":"Quien busca apoyo ciudadano para una candidatura independiente.",
+ "Queja":"Denuncia de un tercero sobre ingresos o gastos (RPSMF 27-29).",
+ "Prevención":"Requerimiento para corregir una queja incompleta (RPSMF 33).",
+ "Desechamiento":"Rechazo de plano de la queja improcedente (RPSMF 31).",
+ "Frivolidad":"Queja notoriamente sin sustento (LGIPE 440.1.e).",
+ "Emplazamiento":"Primera notificación al sujeto denunciado con traslado de constancias (RPSMF 35).",
+ "Alegatos":"Última intervención antes del proyecto (RPSMF 35.2).",
+ "Deslinde":"Acción del partido para separarse de actos de terceros; debe ser eficaz, idóneo, jurídico, oportuno y razonable (juris 17/2010).",
+ "Prescripción":"Pérdida de la facultad sancionadora por el paso del tiempo (RPSMF 26 y 34.3).",
+ "Ampliación de objeto":"Extensión de la investigación a hechos nuevos, con nuevo emplazamiento.",
+ "Sobreseimiento":"Terminación sin estudio de fondo por una causa sobrevenida.",
+ "Oficioso":"Procedimiento que abre la propia autoridad (RPSMF 26).",
+ "Vista":"Aviso de una autoridad a otra sobre hechos de su competencia.",
+ "Circularización":"Confirmación de operaciones directamente con proveedores o terceros (RF 331-332).",
+ "Secreto bancario":"Reserva de información financiera que no es oponible al INE en fiscalización (LGIPE 190.3).",
+ "Requerimiento":"Petición formal de información con plazo.",
+ "Individualización":"Graduar la sanción según gravedad, circunstancias, capacidad económica, reincidencia y beneficio (LGIPE 458.5).",
+ "Capacidad económica":"Recursos del infractor que limitan el monto de la sanción.",
+ "Reincidencia":"Repetir una infracción ya sancionada por resolución firme (LGIPE 458.6).",
+ "Engrose":"Versión final de la resolución con los cambios votados en sesión; de su notificación corre el plazo.",
+ "UMA":"Unidad de Medida y Actualización; base de las multas.",
+ "RAP":"Recurso de apelación (LGSMIME 40-48).",
+ "REC":"Recurso de reconsideración (LGSMIME 61-70).",
+ "Agravio":"Lesión jurídica concreta que se atribuye a la resolución.",
+ "Informe circunstanciado":"Informe de la autoridad responsable al remitir la demanda (LGSMIME 18).",
+ "Tercero interesado":"Quien tiene un interés contrario al del actor y comparece en estrados.",
+ "Estrados":"Lugar físico o electrónico de publicación de actos.",
+ "Definitividad":"Solo se impugnan actos que ponen fin a la etapa; los intraprocesales se combaten con la resolución final.",
+ "Determinancia":"Que la irregularidad pudo cambiar el resultado; se presume si la diferencia es menor a 5%.",
+ "Acatamiento":"Resolución que el INE dicta para cumplir una sentencia.",
+ "Revocación para efectos":"La Sala anula y ordena reponer o resolver de nuevo con lineamientos.",
+ "Ministración":"Entrega mensual del financiamiento público.",
+ "Reducción de ministración":"Sanción que descuenta un porcentaje del financiamiento mensual.",
+ "Multa":"Sanción económica en UMA.",
+ "Firmeza":"Estado de una resolución que ya no puede impugnarse.",
+ "Remanente":"Financiamiento público de campaña no ejercido que debe reintegrarse (RF 222 Bis).",
+ "Pérdida de registro":"Fin de la personalidad del partido por las causas del art. 94 LGPP.",
+ "Periodo de prevención":"Etapa desde los cómputos hasta que se confirma la pérdida de registro, con patrimonio protegido (RF 385).",
+ "Interventor":"Persona designada por la COF para administrar y liquidar el patrimonio (LGPP 97).",
+ "Prelación de créditos":"Orden de pago: laborales, fiscales, proveedores y acreedores (LGPP 97.1.d.IV).",
+ "TESOFE":"Tesorería de la Federación; recibe el remanente de la liquidación.",
+ "Aviso de contratación":"Informe al INE de los contratos celebrados (LGPP 61.1.f y 62).",
+ "Ente prohibido":"Quien no puede aportar: poderes, administración pública, autónomos, extranjeros, personas morales, entre otros (LGPP 54).",
+ "Aportación en especie":"Bien o servicio donado; requiere contrato y valuación (LGPP 56; RF 26).",
+ "Consulta":"Pregunta formal a la COF sobre la aplicación de la norma (LGIPE 192).",
+ "OPLE":"Organismo Público Local Electoral.",
+ "Delegación":"Traslado de la fiscalización al OPLE por el CG con 8 votos (CPEUM 41.V.C)."
+},
+
+teoria: {
+ legalidad:{n:"Legalidad y tipicidad", d:"Solo se sanciona la conducta prevista en norma previa, clara y con su sanción. Base: CPEUM 14 y 16; juris 7/2005.", a:"Kelsen: validez por jerarquía (CPEUM → leyes generales → reglamentos del INE → acuerdos)."},
+ ius:{n:"Ius puniendi único", d:"El derecho administrativo sancionador electoral toma los principios del derecho penal con matices (tesis XLV/2002; juris 7/2005).", a:"Ferrajoli: garantismo como límite al poder de castigar."},
+ inocencia:{n:"Presunción de inocencia", d:"La autoridad prueba la infracción; la duda favorece al denunciado (juris 21/2013).", a:"Regla de juicio y regla de trato."},
+ audiencia:{n:"Garantía de audiencia", d:"Conocer los hechos y la prueba de cargo, fijar postura y probar antes de la sanción (CPEUM 14; juris 2/2002 y 26/2015).", a:"Debido proceso formal: forma esencial del procedimiento."},
+ motivacion:{n:"Fundamentación y motivación", d:"Citar la norma y explicar por qué el caso encaja (CPEUM 16; juris 5/2002).", a:"Teoría de la argumentación: justificación interna y externa."},
+ exhaustividad:{n:"Exhaustividad y congruencia", d:"Responder todos los planteamientos y pruebas (juris 12/2001 y 43/2002).", a:""},
+ estricta:{n:"Interpretación estricta", d:"Las normas de fiscalización y sus infracciones se interpretan de forma estricta (LGPP 60.1.b).", a:"Hart: reglas primarias de obligación frente a reglas secundarias de adjudicación."},
+ prueba:{n:"Carga de la prueba", d:"El sujeto obligado debe comprobar ingresos y gastos; la autoridad prueba la infracción en quejas.", a:"Distribución dinámica de la carga según quién tiene la información."},
+ proporcionalidad:{n:"Proporcionalidad e individualización", d:"Sanción graduada por gravedad, circunstancias, capacidad económica, reincidencia y beneficio (LGIPE 458.5; juris 29/2009).", a:"Alexy: idoneidad, necesidad y proporcionalidad en sentido estricto."},
+ culpa:{n:"Culpa in vigilando", d:"El partido responde por conductas de militantes y simpatizantes que lo benefician (tesis XXXIV/2004); no por servidores públicos en funciones (juris 19/2015).", a:"Responsabilidad indirecta por deber de garante."},
+ solidaria:{n:"Responsabilidad solidaria", d:"Partido y candidaturas responden juntos por informes (LGPP 79).", a:""},
+ prescripcion:{n:"Prescripción y caducidad", d:"Límites temporales al poder sancionador: 120 días o 3 años para iniciar; 5 años para fincar responsabilidad (RPSMF 26 y 34.3).", a:"Seguridad jurídica frente a la potestad indefinida."},
+ definitividad:{n:"Definitividad y firmeza", d:"Solo se impugna el acto que pone fin a la etapa; lo no impugnado a tiempo queda firme.", a:"Preclusión procesal."},
+ nonreformatio:{n:"Non reformatio in peius", d:"Quien impugna no puede quedar peor tras la nueva resolución (aplicada en SUP-RAP-158/2025 y SUP-RAP-81/2026; sin jurisprudencia propia localizada).", a:""},
+ nonbis:{n:"Non bis in idem", d:"No sancionar dos veces el mismo hecho con el mismo fundamento (CPEUM 23).", a:""},
+ cosajuzgada:{n:"Cosa juzgada", d:"Lo decidido en sentencia firme no se reabre; el acatamiento se ciñe a los efectos.", a:""},
+ equidad:{n:"Equidad en la contienda", d:"Fin de los topes, prohibiciones de financiamiento y nulidad por rebase (CPEUM 41).", a:"Igualdad de oportunidades como bien jurídico protegido."},
+ certeza:{n:"Certeza", d:"Principio rector de la función electoral (CPEUM 41.V.A).", a:""},
+ transparencia:{n:"Rendición de cuentas y máxima publicidad", d:"Bien jurídico central de la fiscalización (LGPP 65; CPEUM 41.V.A).", a:"Accountability horizontal."},
+ acto:{n:"Ejecutoriedad del acto administrativo", d:"La resolución firme se ejecuta por la propia administración (descuentos, liquidación).", a:"Presunción de legalidad del acto."},
+ preclusion:{n:"Preclusión", d:"La oportunidad no usada en su etapa se pierde (respuestas a oficios).", a:""},
+ federalismo:{n:"Sistema nacional electoral", d:"Distribución de competencias INE-OPLE desde 2014 (CPEUM 41.V).", a:""}
+},
+
+fuentes: [
+ ["CPEUM","DOF 07-10-2026","Compilación de la Cámara de Diputados (Drive)","s"],
+ ["LGIPE","DOF 02-06-2026","Compilación de la Cámara de Diputados (Drive)","s"],
+ ["LGPP","Texto restituido por AI 71/2023 (DOF 24-11-2023)","Compilación de la Cámara (Drive) e historial en diputados.gob.mx","s"],
+ ["LGSMIME","DOF 14-11-2025","diputados.gob.mx","s"],
+ ["RPSMF","INE/CG264/2014; ref. CG523/2023 y CG597/2023","Texto vigente oct. 2023 (Drive)","s"],
+ ["Reglamento de Fiscalización","INE/CG263/2014; ref. INE/CG522/2023","Texto vigente dic. 2023 (Drive); 38, 289-296 parcial; 297-303, 318-320 y 331-333 solo títulos","p"],
+ ["Reglas de liquidación","INE/CG1260/2018, mod. INE/CG521/2021","Oficios y resoluciones del INE","p"],
+ ["Lineamientos de cobro de sanciones","INE/CG61/2017; aplicación INE/CG626/2022","Compilación normativa del TEPJF; acuerdo INE","s"],
+ ["Calendario IA2025","INE/CG1507/2025","Repositorio documental INE (lectura resumida)","p"],
+ ["Competencia de Salas","AG 1/2017; SUP-RAP-257/2024-Acuerdo1; SM-RAP-26/2026","TEPJF","s"],
+ ["Jurisprudencia","Compilación TEPJF 1997-2026 (al 3-sep-2026)","te.gob.mx","s"]
+]
+};
+
+</script>
+<script>
+(function(){
+const D=window.DJFA;
+const P={
+doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+flag:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
+mega:'<path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
+users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5 6"/>',
+user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+mail:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/>',
+clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+send:'<path d="M3 11l18-7-7 18-2-8z"/>',
+search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+gavel:'<path d="M14 4l6 6M11 7l6 6M12.5 5.5l-5 5M18.5 11.5l-5 5M10 13l-7 7M4 21h9"/>',
+up:'<path d="M12 20V5M6 11l6-6 6 6"/>',
+up2:'<path d="M8 20V8M4 12l4-4 4 4M16 20V4M12 8l4-4 4 4"/>',
+alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+coins:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+back:'<path d="M9 14l-5-5 5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17v.01"/>',
+pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+panel:'<circle cx="6" cy="8" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="18" cy="8" r="2"/><path d="M3 20v-4a3 3 0 0 1 6 0M9 20v-5a3 3 0 0 1 6 0v5M15 20v-4a3 3 0 0 1 6 0v4"/>',
+building:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/>',
+truck:'<path d="M2 6h11v10H2zM13 10h5l3 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/>',
+key:'<circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M17 5l3 3M15 7l2 2"/>',
+scale:'<path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const ic=(n,c)=>'<svg class="i'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(P[n]||P.doc)+'</svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const VB={s:'<span class="b s" title="Cotejado con texto vigente">✓</span>',p:'<span class="b p" title="Parcial">≈</span>',c:'<span class="b c" title="Por confirmar">?</span>'};
+const byId=Object.fromEntries(D.procs.map(p=>[p.id,p]));
+const $=s=>document.querySelector(s);
+
+$('#stamp').textContent='Corte: '+D.corte;
+$('#foot').innerHTML='Versiones normativas usadas: '+esc(D.versiones)+'.';
+
+/* tabs */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function show(v){
+ document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'smooth'});
+}
+
+/* chips + lista */
+let grp='all';
+const chips=$('#chips');
+chips.innerHTML='<button class="chip" aria-pressed="true" data-g="all">Todos ('+D.procs.length+')</button>'+D.grupos.map(g=>'<button class="chip" aria-pressed="false" data-g="'+g.id+'">'+esc(g.n)+'</button>').join('');
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;grp=b.dataset.g;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()};
+$('#q').oninput=render;
+function hay(p){return [p.n,p.r,p.cuando,p.aut,p.nota||'',p.gl.join(' '),p.pasos.map(s=>s.join(' ')).join(' ')].join(' ').toLowerCase()}
+function render(){
+ const q=$('#q').value.trim().toLowerCase();
+ let h='';
+ D.grupos.forEach(g=>{
+  if(grp!=='all'&&grp!==g.id)return;
+  const ps=D.procs.filter(p=>p.g===g.id&&(!q||hay(p).includes(q)));
+  if(!ps.length)return;
+  h+='<div class="group"><h2>'+esc(g.n)+'</h2><span>'+esc(g.c)+'</span></div><div class="grid">'+ps.map(card).join('')+'</div>';
+ });
+ $('#list').innerHTML=h||'<p>Sin resultados.</p>';
+}
+function card(p){return '<button class="card" data-p="'+p.id+'"><span class="ic">'+ic(p.i)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.r)+'</p><span class="meta">'+p.pasos.length+' pasos · '+p.act.length+' actores</span></button>'}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-p]');if(c){open(c.dataset.p);return}
+ const t=e.target.closest('[data-t]');if(t){goTerm(t.dataset.t);return}
+ const th=e.target.closest('[data-th]');if(th){goTeo(th.dataset.th);return}
+});
+
+/* panel */
+const panel=$('#panel'),scrim=$('#scrim');
+function open(id){
+ const p=byId[id];if(!p)return;
+ const A=D.actores;
+ let h='<div class="ph"><button class="close" aria-label="Cerrar" onclick="window.__close()">'+ic('x')+'</button><div class="eyebrow">'+esc(D.grupos.find(g=>g.id===p.g).n)+'</div><h2>'+esc(p.n)+'</h2><p>'+esc(p.r)+'</p></div><div class="pb">';
+ h+='<div class="facts"><div class="fact"><b>Cuándo llega</b>'+esc(p.cuando)+'</div><div class="fact"><b>Quién resuelve</b>'+esc(p.aut)+'</div></div>';
+ h+='<h4>Quién interviene</h4><div class="actors">'+p.act.map(a=>'<span class="actor" title="'+esc(A[a].d)+'">'+ic(A[a].i)+esc(A[a].n)+'</span>').join('')+'</div>';
+ h+='<h4>Paso a paso</h4><ol class="steps">'+p.pasos.map((s,i)=>{
+  const a=A[s[0]];
+  return '<li><span class="num">'+(i+1)+'</span><div class="step"><div class="who">'+ic(a.i)+esc(a.n)+' '+VB[s[6]]+'</div><div class="what">'+esc(s[1])+'</div><dl class="kv"><dt>Qué hace el área</dt><dd class="dj">'+esc(s[2])+'</dd><dt>Plazo</dt><dd>'+esc(s[3])+'</dd><dt>Fundamento</dt><dd>'+esc(s[4])+'</dd><dt>Formato</dt><dd>'+esc(s[5])+'</dd></dl></div></li>'}).join('')+'</ol>';
+ if(p.nota)h+='<h4>Ojo</h4><div class="note">'+esc(p.nota)+'</div>';
+ h+='<h4>Recursos que se pueden interponer</h4>'+(p.rec.length?'<div class="recs">'+p.rec.map(r=>'<button class="rec" data-p="'+r+'">'+ic(byId[r].i)+esc(byId[r].n)+'</button>').join('')+'</div>':'<p style="margin:0;font-size:14px">No es impugnable por sí mismo; lo observado se combate al impugnar la resolución final.</p>');
+ h+='<h4>Glosario del proceso</h4><div class="tags">'+p.gl.map(t=>'<span class="tag" data-t="'+esc(t)+'">'+esc(t)+'</span>').join('')+'</div>';
+ h+='<h4>Teoría relacionada</h4><div class="gl">'+p.te.map(k=>{const t=D.teoria[k];return '<div class="th" data-th="'+k+'" style="cursor:pointer"><h3>'+esc(t.n)+'</h3><p>'+esc(t.d)+'</p></div>'}).join('')+'</div>';
+ h+='</div>';
+ panel.innerHTML=h;panel.scrollTop=0;
+ panel.classList.add('on');scrim.classList.add('on');panel.setAttribute('aria-hidden','false');
+ history.replaceState(null,'','#'+id);
+}
+function close(){panel.classList.remove('on');scrim.classList.remove('on');panel.setAttribute('aria-hidden','true');history.replaceState(null,'',location.pathname)}
+window.__close=close;scrim.onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* ruta */
+const ruta=[['sif','Registro diario'],['anual','Informes'],['req','Requerimientos'],['queja','Quejas y oficiosos'],['dictamen','Dictamen y resolución'],['rap','RAP'],['rec','REC'],['cumpl','Acatamiento'],['cobro','Cobro']];
+(function(){
+ const w=120,gap=18,W=ruta.length*(w+gap);
+ let s='<div class="tblwrap"><svg viewBox="0 0 '+W+' 150" style="min-width:'+W+'px;width:100%;height:auto" role="img" aria-label="Ruta de una observación">';
+ ruta.forEach((r,i)=>{const x=i*(w+gap)+4;
+  if(i)s+='<path d="M'+(x-gap+2)+' 56h'+(gap-6)+'" stroke="#bc9438" stroke-width="2" marker-end="url(#ar)"/>';
+  s+='<g data-p="'+r[0]+'" style="cursor:pointer"><rect x="'+x+'" y="10" width="'+w+'" height="92" rx="14" fill="#fff" stroke="#dfd2bd"/><g transform="translate('+(x+w/2-14)+',22) scale(1.15)" color="#8d1523"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+P[byId[r[0]].i]+'</svg></g><text x="'+(x+w/2)+'" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#27201d" font-family="Montserrat,system-ui">'+esc(r[1])+'</text></g>';
+ });
+ s+='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#bc9438"/></marker></defs>';
+ s+='<text x="4" y="135" font-size="12" fill="#716660" font-family="Montserrat,system-ui">Si el TEPJF revoca para efectos, el INE vuelve a resolver (acatamiento) y la nueva resolución es impugnable.</text></svg></div>';
+ s+='<div class="group"><h2>Ramas especiales</h2></div><div class="grid">'+['camp','nul','liq','rema','local','quejaAct'].map(id=>card(byId[id])).join('')+'</div>';
+ $('#flow').innerHTML=s;
+})();
+
+/* plazos */
+(function(){
+ let rows=[];
+ D.procs.forEach(p=>p.pasos.forEach(s=>{if(s[3]&&s[3]!=='—')rows.push([p,s])}));
+ $('#tplazos').innerHTML='<thead><tr><th>Procedimiento</th><th>Acto</th><th>Plazo</th><th>Fundamento</th><th></th></tr></thead><tbody>'+rows.map(([p,s])=>'<tr><td><a data-p="'+p.id+'">'+esc(p.n)+'</a></td><td>'+esc(s[1])+'</td><td><b>'+esc(s[3])+'</b></td><td>'+esc(s[4])+'</td><td>'+VB[s[6]]+'</td></tr>').join('')+'</tbody>';
+ const f=$('#cf'),n=$('#cn'),t=$('#ct'),o=$('#co');
+ function calc(){
+  if(!f.value){o.textContent='Elige la fecha de notificación.';return}
+  const d=new Date(f.value+'T12:00:00');let k=+n.value||0;
+  const hab=t.value==='h';
+  while(k>0){d.setDate(d.getDate()+1);const w=d.getDay();if(hab&&(w===0||w===6))continue;k--}
+  o.innerHTML='Vence el <strong>'+d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</strong>.<br><span style="font-size:12.5px;color:var(--muted)">El cómputo inicia al día siguiente de la notificación. En días hábiles solo se descuentan sábados y domingos: resta también los días inhábiles que publique el INE o el TEPJF. Las notificaciones electrónicas surten efectos según RPSMF 13 Bis y el RF; verifica la hora de vencimiento.</span>';
+ }
+ [f,n,t].forEach(x=>x.oninput=calc);
+})();
+
+/* actores */
+$('#actl').innerHTML=Object.values(D.actores).map(a=>'<div class="term"><span style="color:var(--red)">'+ic(a.i)+'</span> <b>'+esc(a.n)+'</b><p>'+esc(a.d)+'</p><small>Aparece en: '+D.procs.filter(p=>p.act.some(k=>D.actores[k]===a)).map(p=>'<a data-p="'+p.id+'" style="color:var(--red);cursor:pointer">'+esc(p.n)+'</a>').join(' · ')+'</small></div>').join('');
+
+/* glosario */
+const terms=Object.keys(D.glosario).sort((a,b)=>a.localeCompare(b,'es'));
+function glr(){
+ const q=$('#gq').value.trim().toLowerCase();
+ $('#gll').innerHTML=terms.filter(t=>!q||(t+' '+D.glosario[t]).toLowerCase().includes(q)).map(t=>{
+  const en=D.procs.filter(p=>p.gl.includes(t));
+  return '<div class="term" id="t-'+encodeURIComponent(t)+'"><b>'+esc(t)+'</b><p>'+esc(D.glosario[t])+'</p>'+(en.length?'<small>Se usa en: '+en.map(p=>'<a data-p="'+p.id+'" style="color:var(--red);cursor:pointer">'+esc(p.n)+'</a>').join(' · ')+'</small>':'')+'</div>'}).join('');
+}
+$('#gq').oninput=glr;glr();
+function goTerm(t){close();$('#gq').value='';glr();show('glos');setTimeout(()=>{const el=document.getElementById('t-'+encodeURIComponent(t));if(el){el.classList.add('hl');el.scrollIntoView({block:'center'});setTimeout(()=>el.classList.remove('hl'),2200)}},250)}
+
+/* teoría */
+$('#teol').innerHTML=Object.entries(D.teoria).map(([k,t])=>{
+ const en=D.procs.filter(p=>p.te.includes(k));
+ return '<div class="th" id="th-'+k+'"><h3>'+esc(t.n)+'</h3><p>'+esc(t.d)+'</p>'+(t.a?'<div class="au">'+esc(t.a)+'</div>':'')+(en.length?'<div class="tags" style="margin-top:10px">'+en.map(p=>'<span class="tag" data-p="'+p.id+'">'+esc(p.n)+'</span>').join('')+'</div>':'')+'</div>'}).join('');
+function goTeo(k){close();show('teo');setTimeout(()=>{const el=document.getElementById('th-'+k);if(el){el.scrollIntoView({block:'center'});el.style.borderColor='var(--gold)';setTimeout(()=>el.style.borderColor='',2200)}},250)}
+
+/* fuentes */
+$('#tfu').innerHTML='<thead><tr><th>Norma</th><th>Versión</th><th>Dónde se cotejó</th><th></th></tr></thead><tbody>'+D.fuentes.map(f=>'<tr><td><b>'+esc(f[0])+'</b></td><td>'+esc(f[1])+'</td><td>'+esc(f[2])+'</td><td>'+VB[f[3]]+'</td></tr>').join('')+'</tbody>';
+
+render();
+const h=location.hash.slice(1);if(byId[h])open(h);
+})();
+</script>
+</body>
+</html>
