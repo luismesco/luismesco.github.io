@@ -6,12 +6,53 @@
 <title>Avengers: Doomsday · Cines del sur</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#10131d;color:#eef0f9;font:15px system-ui,sans-serif}header{padding:24px 5vw;background:#191e2c;border-bottom:1px solid #292f42}header p{margin:7px 0;color:#b9c2d6}h1{font-size:clamp(24px,4vw,40px);margin:0;letter-spacing:-1px}main{max-width:1400px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:18px}section{min-width:0}.panel{background:#191e2c;border:1px solid #30374b;border-radius:16px;padding:16px}#map{height:calc(100vh - 190px);min-height:430px;border-radius:16px;background:#dbe5dd;position:sticky;top:12px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button,select,a.cta{border:1px solid #3c455e;border-radius:9px;background:#232a3c;color:#fff;padding:9px 12px;font:inherit;cursor:pointer;text-decoration:none}button[aria-pressed=true],a.cta{background:#7254e5;border-color:#7254e5}article{padding:15px 0;border-top:1px solid #31384c}h2{font-size:18px;margin:0 0 6px}article p{color:#c4cce2;margin:6px 0}article strong{color:#8be3b4}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.small{font-size:12px;color:#a9b3ca}.marker{display:grid;place-items:center;background:#7254e5;color:white;border:2px solid white;box-shadow:0 2px 8px #0005;border-radius:50%;font-weight:800}.marker.sub{background:#bf6929}.marker.home{background:#2c7970}.leaflet-popup-content{font:14px system-ui;line-height:1.4}.leaflet-popup-content a{color:#4e39b5}.origin{padding:10px;border-radius:9px;background:#202738;color:#c4cce2;overflow-wrap:anywhere}details{margin-top:15px;color:#c1cade}summary{cursor:pointer}footer{padding:12px 20px;color:#a9b3ca;font-size:12px}@media(max-width:760px){main{display:flex;flex-direction:column;padding:12px}#map{height:48vh;min-height:300px;position:relative;top:0;order:-1}header{padding:17px 15px}.panel{padding:12px}}
+:root{color-scheme:light;--ink:#14263c;--muted:#46576a;--accent:#184b75;--line:#d6dee7;--surface:#fff;--bg:#f4f6f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Aptos","Helvetica Neue",sans-serif}
+.wrapper{max-width:1440px;margin:0 auto;padding:0 28px}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:20px 0 17px}
+h1{font-size:clamp(28px,4vw,40px);font-family:Georgia,serif;line-height:1.05;letter-spacing:-.025em;margin:0 0 8px}
+header p{margin:0;font-weight:500;color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,520px);gap:24px;padding-top:22px;padding-bottom:24px;align-items:start}
+.toolbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+button,select,a.cta,a.route{min-height:44px;border:1px solid #9eafc0;border-radius:9px;background:#fff;color:var(--accent);padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:hover,a.route:hover{background:#e8f1f8}button[aria-pressed=true],a.cta{background:var(--accent);border-color:var(--accent);color:#fff}a.cta:hover{background:#123b5e}
+:focus-visible{outline:3px solid #d47800;outline-offset:3px}
+select{font-weight:500;max-width:100%}
+#map{height:calc(100dvh - 175px);min-height:430px;border:1px solid var(--line);border-radius:15px;background:#dbe5dd;position:sticky;top:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:0 18px 12px;min-width:0}
+.list-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 0 10px}
+.list-header h2{font-size:19px;margin:0}#count{font-size:14px;color:var(--muted);margin:0}
+article{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start}
+.time{font-size:23px;font-weight:750;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.05em;display:block;padding-top:2px}
+.time small{display:block;font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:5px}
+.cinema-name{margin:0;font-size:17px;line-height:1.25;font-weight:750;display:flex;align-items:center;gap:7px}
+.pin-label{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:100px;width:23px;height:23px;display:inline-grid;place-items:center;flex-shrink:0}
+.meta{color:var(--muted);font-size:14px;margin:4px 0}
+.seats{display:block;font-size:14px;color:#1b6249;font-weight:650}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.actions a,.actions button{font-size:14px;min-height:44px;padding:7px 12px}
+.actions button{padding:7px 8px}
+.origin{font-size:14px;color:var(--muted);margin:0 0 8px;overflow-wrap:anywhere}
+.marker{display:grid;place-items:center;background:#184b75;color:#fff;border:2px solid white;box-shadow:0 2px 8px #0005;border-radius:50%;font-weight:800}.marker.sub{background:#8a410e}.marker.home{background:#17604c}
+.leaflet-popup-content{font:15px/1.4 "Aptos","Helvetica Neue",sans-serif}.leaflet-popup-content a{color:var(--accent)}
+details{margin-top:12px;border-top:1px solid var(--line);padding:12px 0 0;color:var(--muted);font-size:14px}
+summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--ink);font-weight:650}
+footer{padding:12px 0 25px;color:var(--muted);font-size:13px}
+.skip{position:absolute;top:-80px;left:12px;background:white;padding:12px;z-index:1000;color:var(--accent)}.skip:focus{top:12px}
+@media(max-width:850px){.wrapper{padding-inline:14px}header{padding:16px 0 12px}main{display:flex;flex-direction:column;gap:13px;padding-top:13px}.toolbar{width:100%;justify-content:flex-start;gap:10px}.toolbar label{font-size:14px}#map{width:100%;height:34dvh;min-height:240px;position:relative;top:0}.panel{width:100%;padding-inline:13px}article{grid-template-columns:66px minmax(0,1fr);gap:8px}.actions a,.actions button{padding:7px 10px}.filters{width:100%}.filters button{flex:1 1 0;padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
-<body><header><h1>Avengers: Doomsday</h1><p>Domingo 20 de diciembre · CDMX sur · 3 lugares juntos · alrededor de las 17:00</p></header>
-<main><section class="panel"><div class="origin" id="origin"></div><div class="filters" aria-label="Filtrar idioma"><button data-lang="all" aria-pressed="true">Todas</button><button data-lang="ESP" aria-pressed="false">Español</button><button data-lang="SUB" aria-pressed="false">Subtitulada</button></div><label>Ordenar <select id="sort"><option value="distance">Cercanía aproximada</option><option value="time">Hora más cercana a las 17:00</option></select></label><p id="count" class="small"></p><div id="list"></div><details open><summary>Otras opciones de Cinemas</summary><p>WTC 16:30 VIP doblada: los lugares juntos se concentran delante. WTC 17:30 VIP subtitulada: quedan asientos en parejas. Altolivo 17:20 VIP subtitulada: sillones en pares; no hay tres sin separación.</p><a href="https://www.cinemas.mx/sites" target="_blank" rel="noopener noreferrer">Consultar cartelera de Cinemas</a></details></section><div id="map" aria-label="Mapa de cines y punto de salida"></div></main>
-<footer>Disponibilidad observada el 20 de diciembre; puede cambiar. Distancias en línea recta desde el entorno de Metro Universidad. Las rutas y tiempos reales se consultan en Google Maps. Mapa © OpenStreetMap.</footer>
+<body>
+<a class="skip" href="#list">Ir a las funciones</a>
+<header><div class="wrapper"><h1>Avengers: Doomsday</h1><p>Hoy, domingo 20 de diciembre · 3 asientos juntos</p></div></header>
+<main class="wrapper">
+<div class="toolbar"><div class="filters" aria-label="Idioma de la película"><button data-lang="all" aria-pressed="true">Todas</button><button data-lang="ESP" aria-pressed="false">Español</button><button data-lang="SUB" aria-pressed="false">Subtitulada</button></div><label for="sort">Ordenar por <select id="sort"><option value="distance">Cercanía</option><option value="time">Hora (17:00)</option></select></label></div>
+<div id="map" aria-label="Mapa interactivo de cines. Las mismas opciones están en la lista." role="region"></div>
+<section class="panel" aria-labelledby="list-heading"><div class="list-header"><h2 id="list-heading">Funciones disponibles</h2><p id="count" role="status" aria-live="polite"></p></div><p class="origin" id="origin"></p><div id="list" tabindex="-1"></div>
+<details><summary>Otras funciones de WTC y Altolivo</summary><p>WTC 16:30 VIP en español: lugares juntos únicamente delante. WTC 17:30 VIP subtitulada y Altolivo 17:20 VIP subtitulada: lugares en parejas.</p><a href="https://www.cinemas.mx/sites" target="_blank" rel="noopener noreferrer">Ver cartelera de Cinemas</a></details></section>
+</main><footer class="wrapper">Consulta del 20 de diciembre. Los asientos pueden cambiar. Distancias aproximadas desde Metro Universidad; la ruta usa tu punto de salida. Mapa © OpenStreetMap.</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const cinemas=[
@@ -31,11 +72,11 @@ const cinemas=[
 const origin=[19.324427,-99.17397];
 const params=new URLSearchParams(location.hash.slice(1));
 const address=params.get('origen')||'Metro Universidad, Coyoacán, Ciudad de México';
-document.getElementById('origin').textContent='Salida: '+address+' · marcador aproximado en Metro Universidad';
+document.getElementById('origin').textContent='Desde '+address;
 function km(c){const rad=Math.PI/180;const dlat=(c.lat-origin[0])*rad,dlon=(c.lon-origin[1])*rad;const a=Math.sin(dlat/2)**2+Math.cos(origin[0]*rad)*Math.cos(c.lat*rad)*Math.sin(dlon/2)**2;return 6371*2*Math.asin(Math.sqrt(a))}
 function directions(c){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(address)+'&destination='+encodeURIComponent(c.name+', CDMX')+'&travelmode=driving'}
 function timeDelta(c){const [h,m]=c.time.split(':').map(Number);return Math.abs(h*60+m-1020)}
-const map=L.map('map').setView(origin,12);
+const map=L.map('map',{scrollWheelZoom:false}).setView(origin,12);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 const home=L.marker(origin,{icon:L.divIcon({className:'marker home',html:'✓',iconSize:[30,30]})}).addTo(map).bindPopup('Punto de salida aproximado: Metro Universidad');
 const group=L.layerGroup().addTo(map);let lang='all';
@@ -43,24 +84,26 @@ function render(){
  group.clearLayers();
  const selected=cinemas.filter(c=>lang==='all'||c.lang===lang).sort((a,b)=>document.getElementById('sort').value==='time'?timeDelta(a)-timeDelta(b)||km(a)-km(b):km(a)-km(b));
  const list=document.getElementById('list');list.replaceChildren();
- document.getElementById('count').textContent=selected.length+' funciones verificadas';
+ document.getElementById('count').textContent=selected.length+' opciones';
  const positions=[origin];const clusters=new Map();
  selected.forEach((c,i)=>{
   const card=document.createElement('article');
-  card.innerHTML='<h2>'+c.name+' · '+c.time+'</h2><p>'+ (c.lang==='ESP'?'Doblada al español':'Subtitulada')+' · '+c.format+'</p><strong>'+c.seats+'</strong><p>'+km(c).toFixed(1)+' km en línea recta</p>';
+  card.innerHTML='<div class="time">'+c.time+'<small>'+km(c).toFixed(1)+' km aprox.</small></div><div class="info"><h3 class="cinema-name"><span class="pin-label" aria-hidden="true">'+(i+1)+'</span>'+c.name+'</h3><p class="meta">'+(c.lang==='ESP'?'Español':'Subtitulada')+' · '+c.format+'</p><span class="seats">'+c.seats+'</span></div>';
   const actions=document.createElement('div');actions.className='actions';
-  const focus=document.createElement('button');focus.textContent='Ver mapa';actions.append(focus);
-  for(const [label,href] of [['Boletos',c.url],['Cómo llegar',directions(c)],['Ubicación',c.source]]){const a=document.createElement('a');a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.className=label==='Boletos'?'cta':'small';actions.append(a)}
-  card.append(actions);list.append(card);
+  const focus=document.createElement('button');focus.textContent='Mapa';focus.setAttribute('aria-label','Ver '+c.name+' de las '+c.time+' en el mapa');actions.append(focus);
+  for(const [label,href,cls] of [['Boletos',c.url,'cta'],['Cómo llegar',directions(c),'route']]){
+    const a=document.createElement('a');a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.className=cls;a.setAttribute('aria-label',label+' para '+c.name+' de las '+c.time+' (abre otra pestaña)');actions.append(a);
+  }
+  card.querySelector('.info').append(actions);list.append(card);
   const key=c.lat+','+c.lon;
   if(!clusters.has(key))clusters.set(key,[]);
   clusters.get(key).push({c,focus,i});
  });
  for(const items of clusters.values()){
   const {c,i}=items[0];positions.push([c.lat,c.lon]);
-  const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:'marker '+(c.lang==='SUB'?'sub':''),html:String(i+1),iconSize:[30,30]})}).addTo(group);
+  const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:'marker '+(c.lang==='SUB'?'sub':''),html:String(i+1),iconSize:[34,34]})}).addTo(group);
   const popup=document.createElement('div');
-  for(const {c,focus} of items){const heading=document.createElement('b');heading.textContent=c.name+' · '+c.time;popup.append(heading,document.createElement('br'),document.createTextNode(c.seats),document.createElement('br'));const a=document.createElement('a');a.href=directions(c);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Cómo llegar';popup.append(a,document.createElement('br'));focus.onclick=()=>{map.setView([c.lat,c.lon],14);marker.openPopup()}}
+  for(const {c,focus} of items){const heading=document.createElement('b');heading.textContent=c.name+' · '+c.time;popup.append(heading,document.createElement('br'),document.createTextNode(c.seats),document.createElement('br'));const a=document.createElement('a');a.href=directions(c);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Cómo llegar';popup.append(a,document.createElement('br'));focus.onclick=()=>{map.setView([c.lat,c.lon],14);marker.openPopup();document.getElementById('map').scrollIntoView({block:'nearest'})}}
   marker.bindPopup(popup);
  }
  map.fitBounds(positions,{padding:[30,30],maxZoom:14});
