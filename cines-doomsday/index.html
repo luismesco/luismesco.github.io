@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Avengers: Doomsday · Cines del sur</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131d;color:#eef0f9;font:15px system-ui,sans-serif}header{padding:24px 5vw;background:#191e2c;border-bottom:1px solid #292f42}header p{margin:7px 0;color:#b9c2d6}h1{font-size:clamp(24px,4vw,40px);margin:0;letter-spacing:-1px}main{max-width:1400px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:18px}section{min-width:0}.panel{background:#191e2c;border:1px solid #30374b;border-radius:16px;padding:16px}#map{height:calc(100vh - 190px);min-height:430px;border-radius:16px;background:#dbe5dd;position:sticky;top:12px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button,select,a.cta{border:1px solid #3c455e;border-radius:9px;background:#232a3c;color:#fff;padding:9px 12px;font:inherit;cursor:pointer;text-decoration:none}button[aria-pressed=true],a.cta{background:#7254e5;border-color:#7254e5}article{padding:15px 0;border-top:1px solid #31384c}h2{font-size:18px;margin:0 0 6px}article p{color:#c4cce2;margin:6px 0}article strong{color:#8be3b4}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.small{font-size:12px;color:#a9b3ca}.marker{display:grid;place-items:center;background:#7254e5;color:white;border:2px solid white;box-shadow:0 2px 8px #0005;border-radius:50%;font-weight:800}.marker.sub{background:#bf6929}.marker.home{background:#2c7970}.leaflet-popup-content{font:14px system-ui;line-height:1.4}.leaflet-popup-content a{color:#4e39b5}.origin{padding:10px;border-radius:9px;background:#202738;color:#c4cce2;overflow-wrap:anywhere}details{margin-top:15px;color:#c1cade}summary{cursor:pointer}footer{padding:12px 20px;color:#a9b3ca;font-size:12px}@media(max-width:760px){main{display:flex;flex-direction:column;padding:12px}#map{height:48vh;min-height:300px;position:relative;top:0;order:-1}header{padding:17px 15px}.panel{padding:12px}}
+</style>
+</head>
+<body><header><h1>Avengers: Doomsday</h1><p>Domingo 20 de diciembre · CDMX sur · 3 lugares juntos · alrededor de las 17:00</p></header>
+<main><section class="panel"><div class="origin" id="origin"></div><div class="filters" aria-label="Filtrar idioma"><button data-lang="all" aria-pressed="true">Todas</button><button data-lang="ESP" aria-pressed="false">Español</button><button data-lang="SUB" aria-pressed="false">Subtitulada</button></div><label>Ordenar <select id="sort"><option value="distance">Cercanía aproximada</option><option value="time">Hora más cercana a las 17:00</option></select></label><p id="count" class="small"></p><div id="list"></div><details open><summary>Otras opciones de Cinemas</summary><p>WTC 16:30 VIP doblada: los lugares juntos se concentran delante. WTC 17:30 VIP subtitulada: quedan asientos en parejas. Altolivo 17:20 VIP subtitulada: sillones en pares; no hay tres sin separación.</p><a href="https://www.cinemas.mx/sites" target="_blank" rel="noopener noreferrer">Consultar cartelera de Cinemas</a></details></section><div id="map" aria-label="Mapa de cines y punto de salida"></div></main>
+<footer>Disponibilidad observada el 20 de diciembre; puede cambiar. Distancias en línea recta desde el entorno de Metro Universidad. Las rutas y tiempos reales se consultan en Google Maps. Mapa © OpenStreetMap.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const cinemas=[
+ ['Cinemas WTC','17:05','SUB','Plus · sala 4','I10, I11, I12 · también filas J y K',19.39451,-99.17387,'https://www.cinemas.mx/order/showtimes/01-142661/seats','https://locatecinemas.com/cinemas/mexico/mexico/cinemas-wtc-640b6ff8/'],
+ ['Cinemas WTC','18:05','SUB','Infinity Vision','Fila L · bloque L11–L13 disponible',19.39451,-99.17387,'https://www.cinemas.mx/order/showtimes/01-141496/seats','https://locatecinemas.com/cinemas/mexico/mexico/cinemas-wtc-640b6ff8/'],
+ ['Cinemex Altavista','16:45','SUB','Premium','Filas D a G',19.34888,-99.18992,'https://cinemex.com/checkout/65944495','https://mapcarta.com/es/N11621239219'],
+ ['Cinemex Arenal','17:00','ESP','Tradicional','Filas G a J',19.27936,-99.1372,'https://cinemex.com/checkout/65955939','https://mapcarta.com/N11621238944'],
+ ['Cinemex Cuicuilco','17:00','ESP','Tradicional','Filas G a K',19.29857,-99.18129,'https://cinemex.com/checkout/65938485','https://mapcarta.com/N3823208107'],
+ ['Cinemex Galerías Coapa','17:00','ESP','Tradicional','Filas H a M',19.30278,-99.12309,'https://cinemex.com/checkout/65924837','https://mapcarta.com/es/W54434618'],
+ ['Cinemex Universidad','17:00','ESP','Tradicional','Filas F y G',19.3737,-99.16244,'https://cinemex.com/checkout/65846524','https://mapcarta.com/N9349830948'],
+ ['Cinemex Gran Sur','17:15','ESP','3D','Filas F a J',19.30436,-99.16612,'https://cinemex.com/checkout/66646747','https://mapcarta.com/es/W1001878600'],
+ ['Cinemex Tlalpan','16:40','ESP','3D','Filas E a I',19.29973,-99.15015,'https://cinemex.com/checkout/65943429','https://mapcarta.com/W411408982'],
+ ['Cinépolis Miramontes','17:00','ESP','Tradicional · sala 6','G8, G9, G10 o J14, J15, J16',19.31022,-99.12448,'https://cinepolis.com/mx/asientos?country=mx&selected=cinepolis-miramontes-cdmx&movie=avengers-doomsday&session=141772','https://mapcarta.com/N4602801550'],
+ ['Cinépolis Universidad','16:55','ESP','Tradicional · sala 2','I2, I3, I4',19.36669,-99.1655,'https://cinepolis.com/mx/asientos?country=mx&selected=cinepolis-universidad-cdmx&movie=avengers-doomsday&session=146421','https://mapcarta.com/es/N3454256412'],
+ ['Cinépolis Patio Tlalpan','17:05','ESP','Tradicional · sala 2','E10, E11, E12 · mitad de la sala',19.2841,-99.17667,'https://cinepolis.com/mx/asientos?country=mx&selected=cinepolis-patio-tlalpan-cdmx&movie=avengers-doomsday&session=107582','https://mapcarta.com/es/W470459723']
+].map(([name,time,lang,format,seats,lat,lon,url,source])=>({name,time,lang,format,seats,lat,lon,url,source}));
+const origin=[19.324427,-99.17397];
+const params=new URLSearchParams(location.hash.slice(1));
+const address=params.get('origen')||'Metro Universidad, Coyoacán, Ciudad de México';
+document.getElementById('origin').textContent='Salida: '+address+' · marcador aproximado en Metro Universidad';
+function km(c){const rad=Math.PI/180;const dlat=(c.lat-origin[0])*rad,dlon=(c.lon-origin[1])*rad;const a=Math.sin(dlat/2)**2+Math.cos(origin[0]*rad)*Math.cos(c.lat*rad)*Math.sin(dlon/2)**2;return 6371*2*Math.asin(Math.sqrt(a))}
+function directions(c){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(address)+'&destination='+encodeURIComponent(c.name+', CDMX')+'&travelmode=driving'}
+function timeDelta(c){const [h,m]=c.time.split(':').map(Number);return Math.abs(h*60+m-1020)}
+const map=L.map('map').setView(origin,12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+const home=L.marker(origin,{icon:L.divIcon({className:'marker home',html:'✓',iconSize:[30,30]})}).addTo(map).bindPopup('Punto de salida aproximado: Metro Universidad');
+const group=L.layerGroup().addTo(map);let lang='all';
+function render(){
+ group.clearLayers();
+ const selected=cinemas.filter(c=>lang==='all'||c.lang===lang).sort((a,b)=>document.getElementById('sort').value==='time'?timeDelta(a)-timeDelta(b)||km(a)-km(b):km(a)-km(b));
+ const list=document.getElementById('list');list.replaceChildren();
+ document.getElementById('count').textContent=selected.length+' funciones verificadas';
+ const positions=[origin];const clusters=new Map();
+ selected.forEach((c,i)=>{
+  const card=document.createElement('article');
+  card.innerHTML='<h2>'+c.name+' · '+c.time+'</h2><p>'+ (c.lang==='ESP'?'Doblada al español':'Subtitulada')+' · '+c.format+'</p><strong>'+c.seats+'</strong><p>'+km(c).toFixed(1)+' km en línea recta</p>';
+  const actions=document.createElement('div');actions.className='actions';
+  const focus=document.createElement('button');focus.textContent='Ver mapa';actions.append(focus);
+  for(const [label,href] of [['Boletos',c.url],['Cómo llegar',directions(c)],['Ubicación',c.source]]){const a=document.createElement('a');a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.className=label==='Boletos'?'cta':'small';actions.append(a)}
+  card.append(actions);list.append(card);
+  const key=c.lat+','+c.lon;
+  if(!clusters.has(key))clusters.set(key,[]);
+  clusters.get(key).push({c,focus,i});
+ });
+ for(const items of clusters.values()){
+  const {c,i}=items[0];positions.push([c.lat,c.lon]);
+  const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:'marker '+(c.lang==='SUB'?'sub':''),html:String(i+1),iconSize:[30,30]})}).addTo(group);
+  const popup=document.createElement('div');
+  for(const {c,focus} of items){const heading=document.createElement('b');heading.textContent=c.name+' · '+c.time;popup.append(heading,document.createElement('br'),document.createTextNode(c.seats),document.createElement('br'));const a=document.createElement('a');a.href=directions(c);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Cómo llegar';popup.append(a,document.createElement('br'));focus.onclick=()=>{map.setView([c.lat,c.lon],14);marker.openPopup()}}
+  marker.bindPopup(popup);
+ }
+ map.fitBounds(positions,{padding:[30,30],maxZoom:14});
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+document.getElementById('sort').onchange=render;render();
+</script></body></html>
